@@ -165,8 +165,17 @@ b.nm{font-weight:700;color:var(--ink)}
 .ms.rv{opacity:1;transform:none}
 .ms.rv:not(.in) > .frame{transform:translateX(-60px) rotate(-1deg);opacity:0}
 .ms.alt.rv:not(.in) > .frame{transform:translateX(60px) rotate(1deg)}
-.ms.rv > div:last-of-type{transition:transform 1s .15s cubic-bezier(.2,.7,.2,1),opacity 1s .15s}
-.ms.rv:not(.in) > div:last-of-type{transform:translateY(40px);opacity:0}
+.ms.rv > div:last-of-type > *{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ms.rv:not(.in) > div:last-of-type > *{opacity:0;transform:translateY(14px)}
+.ms.rv.in > div:last-of-type > .year,.ms.rv.in > div:last-of-type > .date{transition-delay:.3s}
+.ms.rv.in > div:last-of-type > h3{transition-delay:.55s}
+.ms.rv.in > div:last-of-type > p{transition-delay:1.5s;transition-duration:1.6s}
+.ms.rv.in > div:last-of-type > .chip{transition-delay:2.2s}
+.chap.rv > :not(svg):not(.bud){transition:opacity 1.2s ease,transform 1.2s ease}
+.chap.rv:not(.in) > :not(svg):not(.bud){opacity:0;transform:translateY(12px)}
+.chap.rv.in > .n{transition-delay:.2s}.chap.rv.in > h2{transition-delay:.45s}
+.chap.rv.in > .yrs,.chap.rv.in > .orn{transition-delay:1.3s;transition-duration:1.5s}
+.hero h1 .h1s{display:block;font-size:.42em;font-weight:500;color:var(--ink);margin-top:.25em}
 .totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:45;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on);box-shadow:0 10px 24px -8px #3a201066;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .veil{position:fixed;inset:61px 0 0;z-index:35;background:var(--bg);opacity:0;pointer-events:none;transition:opacity 1.3s ease}
 .veil.on{opacity:1;transition-duration:1.3s}
@@ -194,7 +203,7 @@ body.galopen{overflow:hidden}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
 @media(max-height:620px){.ms,.chap{position:relative;top:auto;min-height:0}}
-@media(prefers-reduced-motion:reduce){.ms.rv:not(.in) > *{transform:none!important;opacity:1!important}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.sway,.ribbon path,.playing .bars i{animation:none}}
+@media(prefers-reduced-motion:reduce){.ms.rv:not(.in) > div > *,.chap.rv:not(.in) > *{opacity:1!important;transform:none!important}.ms.rv:not(.in) > *{transform:none!important;opacity:1!important}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.sway,.ribbon path,.playing .bars i{animation:none}}
 @media(max-width:820px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto}
  .hero .frame{aspect-ratio:4/3;order:-1;max-width:560px}
@@ -228,7 +237,7 @@ body.galopen{overflow:hidden}
   <div class="wrap">
     <div class="rv">
       <div class="eyebrow">Kỷ niệm 50 năm ngày cưới của Bố&nbsp;Mẹ</div>
-      <h1>Đám Cưới <span>Vàng</span></h1>
+      <h1>Đám Cưới <span>Vàng</span> <small class="h1s">của Bố&nbsp;Mẹ</small></h1>
       <div class="names">Bố <span><b>Đào Ngọc Nha</b></span> &amp; Mẹ <span><b>Lê Thị Hương</b></span></div>
       <div class="dates">14 · 12 · 1976 &nbsp;–&nbsp; 14 · 12 · 2026</div>
       <div class="orn"><i></i></div>
@@ -282,7 +291,7 @@ body.galopen{overflow:hidden}
 
 <script>
 {
-const HOLD = {}; // số giây giữ từng khung (cột J), trống = 5
+const HOLD = {"hero": 3.0, "c1": 3.0, "c2": 3.0, "c3": 3.0, "c4": 3.0, "c5": 3.0}; // số giây giữ từng khung (cột J), trống = 5
 const CH = [{"id": "c1", "n": "Chương I", "t": "Chung đôi", "y": "1976"}, {"id": "c2", "n": "Chương II", "t": "Các con chào đời", "y": "1979 – 1987"}, {"id": "c3", "n": "Chương III", "t": "Các con trưởng thành", "y": "1997 – 2005", "art": "grad"}, {"id": "c4", "n": "Chương IV", "t": "Thế hệ thứ ba", "y": "2007 – 2016"}, {"id": "c5", "n": "Chương V", "t": "Niềm vui mới", "y": "2025"}];
 // chương, ngày, năm, tiêu đề, nội dung, số thành viên, ảnh, loại nền, dòng phụ (lấy từ Google Sheet)
 const MS = [
@@ -705,7 +714,7 @@ function holdMs() {
   return (v > 0 ? v : 5) * 1000;
 }
 function step() {
-  if (!autoOn || lb.open || gal.classList.contains('open') || document.getElementById('gate').classList.contains('show') && !document.getElementById('gate').classList.contains('out') || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
+  if (!autoOn || lb.open || gal.classList.contains('open') || document.getElementById('gate')?.matches('.show:not(.out)') || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
   const nxt = stops.find(y => y > scrollY + 8);
   if (nxt === undefined) return;
   clearTimeout(idleT); fadeTo(nxt).then(idle);
