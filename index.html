@@ -162,16 +162,12 @@ b.nm{font-weight:700;color:var(--ink)}
 .chap .chapart{right:50%;bottom:50%;transform:translate(50%,50%);width:min(60%,520px);opacity:.18}
 .ms > .frame{transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1.2s ease;overflow:hidden}
 .frame img{transform-origin:50% 40%}
-.ms.rv.in > .frame img,body.deck .hero.cur .frame img{animation:kb 9s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+
 .ms.rv{opacity:1;transform:none}
-.ms.rv:not(.in) > .frame{transform:rotate(-4deg) scale(.94);opacity:0}
-.ms.alt.rv:not(.in) > .frame{transform:rotate(4deg) scale(.94)}
-.ms.rv.in > .frame{animation:lvl 2.6s cubic-bezier(.4,0,.2,1) both}
-.ms.alt.rv.in > .frame{animation-name:lvlR}
-body.deck .hero.cur .frame{animation:lvlR 2.6s cubic-bezier(.4,0,.2,1) .3s both}
-@keyframes lvl{0%{opacity:0;transform:rotate(-4deg) scale(.94)}40%{opacity:1;transform:rotate(-4deg) scale(1)}100%{opacity:1;transform:none}}
-@keyframes lvlR{0%{opacity:0;transform:rotate(4deg) scale(.94)}40%{opacity:1;transform:rotate(4deg) scale(1)}100%{opacity:1;transform:none}}
+.ms.rv:not(.in) > .frame{transform:scale(1.15);opacity:0}
+.ms.rv.in > .frame{animation:zin 2.2s cubic-bezier(.22,.8,.3,1) both}
+body.deck .hero.cur .frame{animation:zin 2.2s cubic-bezier(.22,.8,.3,1) .2s both}
+@keyframes zin{0%{opacity:0;transform:scale(1.15)}100%{opacity:1;transform:none}}
 
 .ms.rv > div:last-of-type > *{transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
 .ms.rv:not(.in) > div:last-of-type > *{opacity:0;transform:translateY(10px)}
