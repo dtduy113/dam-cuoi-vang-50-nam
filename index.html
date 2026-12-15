@@ -50,6 +50,21 @@ header .ctl button{padding:8px 16px;min-height:40px}
 .sway{animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes sway{to{transform:rotate(2.5deg) translateY(-4px)}}
 #finale .orn{position:relative}
+/* dải tên cả nhà, 3 thế hệ */
+.tree{display:none}
+@media(min-width:821px) and (min-height:680px){
+ body.deck .tree{display:grid;position:fixed;z-index:5;top:79px;left:max(clamp(56px,7vw,110px),calc((100vw - 1180px)/2));right:max(clamp(20px,4vw,40px),calc((100vw - 1180px)/2));height:132px;grid-template-columns:1fr 1.5fr 1.5fr;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+ body.deck .tree.on{opacity:1;visibility:visible}
+ body.deck .ms.slide,body.deck .chap.slide,body.deck .finale.slide{padding-top:170px}
+}
+.tree .g{padding:12px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center}
+.tree .gt{font:italic 400 13px var(--serif);color:var(--mute);letter-spacing:.02em}
+.tree .nm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font:500 16px/1.4 var(--serif);color:var(--ink,#3a2418)}
+.tree .nm span{transition:opacity .9s ease,color .9s ease}
+.tree .nm span.off{opacity:.2}
+.tree .nm span.new{color:var(--acc);font-weight:700}
+.tree .pair{white-space:nowrap}
+
 .ribbon{position:absolute;left:-5%;top:0;height:100%;width:110%;pointer-events:none;z-index:0}
 .ribbon path{animation:flow 12s ease-in-out infinite alternate}
 @keyframes flow{to{transform:translateY(10px)}}
@@ -276,6 +291,11 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 </style>
 </head>
 <body data-mau="son">
+<div class="tree" id="tree" aria-label="Các thành viên gia đình">
+ <div class="g"><div class="gt">Bố Mẹ</div><div class="nm"><span data-n="1">Đào Ngọc Nha</span><span class="amp">&amp;</span><span data-n="2">Lê Thị Hương</span></div></div>
+ <div class="g"><div class="gt">Các con</div><div class="nm"><span class="pair"><span data-n="3">Đào Ngọc Trung</span> – <span data-n="6">Hoàng Thu Phương</span></span><span class="pair"><span data-n="4">Đào Lê Lan</span> – <span data-n="12">Đoàn Quang Tú</span></span><span class="pair"><span data-n="5">Đào Tư Duy</span> – <span data-n="8">Trần Thanh Hương</span></span></div></div>
+ <div class="g"><div class="gt">Các cháu</div><div class="nm"><span data-n="7">Đào Ngọc Đức</span><span data-n="9">Đào Ngọc Bảo Linh</span><span data-n="10">Đào Ngọc Bảo Anh</span><span data-n="11">Đào Tuấn Minh</span><span data-n="13">Đoàn Linh Đan</span></div></div>
+</div>
 <header id="top">
   <div class="mau" role="group" aria-label="Chọn mẫu màu">
     <button data-m="nga" aria-pressed="false" title="Ngà và vàng">Mẫu 1</button><span class="sep" aria-hidden="true">|</span>
@@ -784,6 +804,13 @@ function upd() {
   const onTl = cs > 0 && !['album', 'wish'].includes(sl.id);
   rail.classList.toggle('on', !!act && onTl);
   const y = act ? +act.dataset.year : Y0;
+  const tr = $('tree');
+  if (tr) {
+    let fam = 0; for (let i = 0; i <= cs; i++) if (deck[i].dataset.fam) fam = +deck[i].dataset.fam;
+    const prev = (() => { let f = 0; for (let i = 0; i < cs; i++) if (deck[i].dataset.fam) f = +deck[i].dataset.fam; return f; })();
+    tr.classList.toggle('on', onTl && fam > 0 && !sl.classList.contains('hero'));
+    tr.querySelectorAll('[data-n]').forEach(e => { const n = +e.dataset.n; e.classList.toggle('off', n > fam); e.classList.toggle('new', sl.classList.contains('ms') && n > prev && n <= fam); });
+  }
   fill.style.height = pos(y) + '%'; now.style.top = pos(y) + '%'; now.textContent = act ? y : '';
   dots.forEach(d => d.classList.toggle('on', +d.dataset.y <= y));
   famN.textContent = act ? act.dataset.fam : 2;
