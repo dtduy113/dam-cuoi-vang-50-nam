@@ -37,12 +37,6 @@ header .ctl button{padding:8px 16px;min-height:40px}
 .playing .bars i{animation:eq .9s ease-in-out infinite}
 .bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{50%{height:14px}}
-.pick{position:fixed;right:clamp(12px,3vw,32px);top:70px;z-index:50;background:var(--mat);border:1px solid var(--line);box-shadow:0 20px 50px #3a20101f;padding:18px;width:min(340px,calc(100vw - 24px));display:none}
-.pick.open{display:block}
-.pick h4{margin:0 0 8px;font:500 17px var(--serif);color:var(--acc)}
-.pick p{font-size:14px;color:var(--mute);margin:0 0 10px}
-.pick a{display:flex;justify-content:space-between;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding:11px 2px;font-size:15px}
-.pick a:hover{color:var(--acc)}
 
 /* trang trí: hoa và lụa (SVG do script vẽ) */
 .deco{position:absolute;pointer-events:none;z-index:0}
@@ -198,14 +192,8 @@ b.nm{font-weight:700;color:var(--ink)}
   <div class="ctl">
     <button id="play" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playT">Phát nhạc</span></button>
     <button class="ghost" id="auto" aria-pressed="true" title="Tự chuyển sang khung tiếp theo sau 5 giây để yên">Tự chạy: Bật</button>
-    <button class="ghost" id="more" aria-expanded="false">Bản khác</button>
   </div>
 </header>
-<div class="pick" id="pick" role="dialog" aria-label="Chọn bản nhạc khác">
-  <h4>Nghe trên Spotify</h4>
-  <p>Spotify không cho phát bên trong trang này. Bấm một mục để mở trong Spotify, rồi tắt nhạc ở đây.</p>
-  <div id="spList"></div>
-</div>
 
 <section class="hero" id="hero">
   <div class="wrap">
@@ -254,7 +242,7 @@ b.nm{font-weight:700;color:var(--ink)}
     <div class="from">Các con và các cháu</div>
   </div>
 </section>
-<footer>Nhạc nền: Canon in D, Johann Pachelbel (bản hòa âm riêng cho trang này) · <a href="#hero" class="gotop">Lên đầu trang</a></footer>
+<footer>Nhạc nền: Canon in D (Pachelbel), Brooklyn Duo, cello &amp; piano · <a href="#hero" class="gotop">Lên đầu trang</a></footer>
 
 <div class="veil" id="veil" aria-hidden="true"></div>
 <a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -372,13 +360,6 @@ const ALBUM = [
  ["a091.jpg", "", 0.75],
  ["a092.jpg", "", 0.75],
  ["a093.jpg", "", 1.333]
-];
-const SPOTIFY = [
- ['Canon In D - Piano & Cello (Benny Martin, The Wong Janice)','https://open.spotify.com/track/6H3zH7j2izbhiKwq7yQTJa'],
- ['Tìm "Canon in D" (tất cả bản)','https://open.spotify.com/search/canon%20in%20d'],
- ['Bản piano','https://open.spotify.com/search/canon%20in%20d%20piano'],
- ['Bản dàn dây, dàn nhạc','https://open.spotify.com/search/pachelbel%20canon%20orchestra'],
- ['Bản guitar','https://open.spotify.com/search/canon%20in%20d%20guitar']
 ];
 // bảng màu hoa/lụa cho từng mẫu
 const THEME = {
@@ -696,11 +677,7 @@ const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('a
 async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
 play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
 $('start').addEventListener('click', () => { if (audio.paused) startMusic(); });
-const pick = $('pick'), more = $('more');
-$('spList').innerHTML = SPOTIFY.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}<span>↗</span></a>`).join('');
-more.onclick = () => { const o = pick.classList.toggle('open'); more.setAttribute('aria-expanded', o); };
 idle();
-document.addEventListener('click', e => { if (pick.classList.contains('open') && !pick.contains(e.target) && !more.contains(e.target)) { pick.classList.remove('open'); more.setAttribute('aria-expanded', false); } });
 }
 </script>
 </body>
