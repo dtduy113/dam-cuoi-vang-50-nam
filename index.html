@@ -62,7 +62,7 @@ header .ctl button{padding:8px 16px;min-height:40px}
 .tree .nm{display:grid;grid-auto-rows:26px;align-items:center;justify-items:start;column-gap:28px;font:500 16px/26px var(--serif);color:var(--ink)}
 .tree .g3 .nm{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(3,26px)}
 .tree .nm span{transition:opacity .9s ease,color .9s ease;white-space:nowrap}
-.tree .nm span.off{opacity:.2}
+.tree .nm span.off{opacity:0}.tree .pair i{transition:opacity .9s ease}.tree .pair:has(>span.off:last-child) i{opacity:0}
 .tree .nm span.new{color:var(--acc);font-weight:700}
 .tree .g2 .nm{grid-template-columns:auto auto auto;column-gap:10px}.tree .pair{display:contents}.tree .pair i{font-style:normal;color:var(--mute)}
 
