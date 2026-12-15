@@ -14,7 +14,7 @@
 body[data-mau="hong"]{--bg:#fdf2f2;--bg2:#f8e1e3;--ink:#4a2630;--mute:#8a6069;--acc:#b0636e;--acc2:#e9b8a8;--line:#b0636e55;--mat:#fffafa}
 body[data-mau="son"]{--bg:#fff8ef;--bg2:#fbe8d6;--ink:#3b1a14;--mute:#7d5a4c;--acc:#a8232a;--acc2:#d4a443;--line:#a8232a44;--mat:#fffdf9}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;transition:background .5s}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
 .t-acc{color:var(--acc)}
@@ -164,9 +164,22 @@ b.nm{font-weight:700;color:var(--ink)}
 .totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:45;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on);box-shadow:0 10px 24px -8px #3a201066;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .veil{position:fixed;inset:61px 0 0;z-index:35;background:var(--bg);opacity:0;pointer-events:none;transition:opacity 1.3s ease}
 .veil.on{opacity:1;transition-duration:1.3s}
+.gal{position:fixed;inset:61px 0 0;z-index:38;overflow-y:auto;background:var(--bg);display:none;padding:clamp(24px,5vh,50px) clamp(12px,4vw,40px) 60px}
+.gal.open{display:block}
+.gal .gh{max-width:1300px;margin:0 auto 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gal h2{margin:0;font-size:clamp(30px,4.5vw,50px);font-weight:700;flex:1}
+.gal .cnt{color:var(--mute);font-size:15px}
+.gal .grid{max-width:1300px;margin:0 auto;columns:4 240px;column-gap:14px}
+.gal .grid button{all:unset;display:block;width:100%;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;background:var(--mat);padding:6px;box-shadow:0 10px 24px -12px #3a201055;transition:transform .25s,box-shadow .25s;box-sizing:border-box}
+.gal .grid button:hover,.gal .grid button:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 2px var(--acc),0 18px 30px -12px #3a201066}
+.gal .grid img{display:block;width:100%;height:auto}
+header .ctl button#galBtn[aria-pressed=true]{background:var(--acc)!important;color:var(--on)!important;border-color:var(--acc)!important}
+header .ctl button{white-space:nowrap}
+.gal .grid small{display:block;text-align:center;font:italic 13px var(--serif);color:var(--mute);padding:5px 0 1px}
+body.galopen{overflow:hidden}
 .gate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(70% 60% at 50% 45%,var(--mat),var(--bg));cursor:pointer;transition:opacity 1.2s ease}
 .gate.show{display:flex}.gate.out{opacity:0;pointer-events:none}
-.gate .t1{font-family:var(--script);font-size:clamp(28px,4vw,40px);color:var(--acc)}
+.gate .t1{font-family:var(--script);font-size:clamp(34px,6vw,58px);line-height:1.25;color:var(--acc)}
 .gate .t2{font:700 clamp(44px,8vw,86px)/1.05 var(--serif);color:var(--ink)}
 .gate .t3{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:18px}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
@@ -184,7 +197,7 @@ b.nm{font-weight:700;color:var(--ink)}
  header .fam span,.rail .now{display:none}
  .deco svg:not(.ribbon){width:170px;height:auto}
 }
-@media(max-width:600px){header{flex-wrap:nowrap;gap:6px;padding:10px 10px}header .fam{display:none}.mau{flex:0 1 auto}.mau button{font-size:14px;padding:6px 1px}.mau .sep{padding:0 5px}header .ctl{margin-left:auto;gap:6px}header .ctl button{padding:7px 10px;font-size:12.5px;min-height:38px}#playT{display:none}#play{min-width:42px;justify-content:center}#play:not(.playing) .bars{display:none}#play:not(.playing)::before{content:"♪";font-size:17px;line-height:1}
+@media(max-width:600px){.gal .grid{columns:2;column-gap:8px}.gal .grid button{margin-bottom:8px;padding:4px}.gal .grid small{font-size:11px}.gal .gh{gap:8px}.gal h2{flex:1 1 100%}.gal #galClose{padding:7px 12px;font-size:13px;min-height:36px}header{flex-wrap:nowrap;gap:5px;padding:10px 8px}header .fam{display:none}.mau{flex:0 1 auto}.mau button{font-size:13px;padding:6px 0}.mau .sep{padding:0 4px}header .ctl{margin-left:auto;gap:5px}header .ctl button{padding:7px 9px;font-size:12px;min-height:36px}#playT{display:none}#play{min-width:42px;justify-content:center}#play:not(.playing) .bars{display:none}#play:not(.playing)::before{content:"♪";font-size:17px;line-height:1}
 }
 </style>
 </head>
@@ -198,6 +211,7 @@ b.nm{font-weight:700;color:var(--ink)}
   <div class="fam"><span>Gia đình </span><b id="famN">2</b><span> thành viên</span></div>
   <div class="ctl">
     <button id="play" aria-pressed="false" aria-label="Nhạc nền"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playT">Phát nhạc</span></button>
+    <button class="ghost" id="galBtn" aria-pressed="false">Album</button>
     <button class="ghost" id="auto" aria-pressed="true" title="Tự chuyển sang khung tiếp theo sau 5 giây để yên">Tự chạy: Bật</button>
   </div>
 </header>
@@ -205,13 +219,13 @@ b.nm{font-weight:700;color:var(--ink)}
 <section class="hero" id="hero">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Kỷ niệm 50 năm ngày cưới của Bố Mẹ</div>
+      <div class="eyebrow">Kỷ niệm 50 năm ngày cưới của Bố&nbsp;Mẹ</div>
       <h1>Đám Cưới <span>Vàng</span></h1>
       <div class="names">Bố <span><b>Đào Ngọc Nha</b></span> &amp; Mẹ <span><b>Lê Thị Hương</b></span></div>
       <div class="dates">14 · 12 · 1976 &nbsp;–&nbsp; 14 · 12 · 2026</div>
       <div class="orn"><i></i></div>
       <p>50 năm, ba thế hệ, mười ba thành viên. Mời cả nhà cùng cuộn xuống để đi lại hành trình của bố mẹ.</p>
-      <div class="cta"><a class="btn" href="#c1" id="start">Bắt đầu hành trình</a><a class="btn ghost" href="#album">Xem album</a></div>
+      <div class="cta"><a class="btn" href="#c1" id="start">Bắt đầu hành trình</a><a class="btn ghost" href="#album" id="heroGal">Xem album</a></div>
     </div>
     <div class="frame rv"><img id="heroImg" alt="Ảnh cưới của bố mẹ"></div>
   </div>
@@ -252,8 +266,9 @@ b.nm{font-weight:700;color:var(--ink)}
 <footer>Nhạc nền: Canon in D (Pachelbel), Brooklyn Duo, cello &amp; piano · <a href="#hero" class="gotop">Lên đầu trang</a></footer>
 
 <div class="veil" id="veil" aria-hidden="true"></div>
-<div class="gate" id="gate" role="button" tabindex="0" aria-label="Mở trang và phát nhạc"><div class="t1">Kỷ niệm 50 năm ngày cưới của Bố Mẹ</div><div class="t2">Đám Cưới Vàng</div><div class="t3">14 · 12 · 1976 – 14 · 12 · 2026</div><button type="button">♪ Chạm để mở trang</button></div>
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="Mở trang và phát nhạc"><div class="t1">Kỷ niệm 50 năm ngày cưới<br>của Bố&nbsp;Mẹ</div><div class="t3">14 · 12 · 1976 – 14 · 12 · 2026</div><button type="button">♪ Chạm để mở trang</button></div>
 <a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="gal" id="gal" role="dialog" aria-label="Album ảnh gia đình"><div class="gh"><h2>Album <span class="t-acc">gia đình</span></h2><span class="cnt" id="galCnt"></span><button id="galClose">← Về trang chính</button></div><div class="grid" id="galGrid"></div></div>
 <dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
 <audio id="music" src="canon-in-d.mp3" loop preload="auto" autoplay></audio>
 
@@ -682,7 +697,7 @@ function holdMs() {
   return (v > 0 ? v : 5) * 1000;
 }
 function step() {
-  if (!autoOn || lb.open || document.getElementById('gate').classList.contains('show') && !document.getElementById('gate').classList.contains('out') || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
+  if (!autoOn || lb.open || gal.classList.contains('open') || document.getElementById('gate').classList.contains('show') && !document.getElementById('gate').classList.contains('out') || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
   const nxt = stops.find(y => y > scrollY + 8);
   if (nxt === undefined) return;
   clearTimeout(idleT); fadeTo(nxt).then(idle);
@@ -702,6 +717,19 @@ function setMau(m, push) {
 }
 mauBtns.forEach(b => b.onclick = () => setMau(b.dataset.m, true));
 setMau((location.hash.match(/^#mau-(\w+)/) || [])[1] || 'son');
+// trang album dạng lưới
+const gal = $('gal'), galBtn = $('galBtn');
+$('galCnt').textContent = ALBUM.length + ' ảnh';
+$('galGrid').innerHTML = ALBUM.map((a, i) => `<button data-i="${i}" aria-label="${esc(a[1] || 'Ảnh gia đình')}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" width="520" height="${Math.round(520 / a[2])}" alt=""><small>${esc(a[1] || 'Kỷ niệm gia đình')}</small></button>`).join('');
+$('galGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(+b.dataset.i); });
+function setGal(on) {
+  gal.classList.toggle('open', on); document.body.classList.toggle('galopen', on); galBtn.setAttribute('aria-pressed', on);
+  if (on) { gal.scrollTop = 0; clearTimeout(idleT); } else idle();
+}
+galBtn.onclick = () => setGal(!gal.classList.contains('open'));
+$('heroGal').onclick = e => { e.preventDefault(); setGal(true); };
+$('galClose').onclick = () => setGal(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && gal.classList.contains('open') && !lb.open) setGal(false); });
 addEventListener('hashchange', () => { const m = (location.hash.match(/^#mau-(\w+)/) || [])[1]; if (m) setMau(m); });
 
 // nhạc
