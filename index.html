@@ -124,8 +124,8 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 .stage.paused .hint{opacity:0}
 .note{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
 
-.wish{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,13vh,130px) 16px clamp(70px,11vh,110px)}
-.wish>.rv{position:relative;z-index:2}
+.wish{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,13vh,130px) 16px clamp(70px,11vh,110px);min-height:calc(100svh - 61px);display:flex;align-items:center;justify-content:center}
+.wish>.msg{position:relative;z-index:2}
 .wish h2{font-family:var(--script);font-size:clamp(50px,7vw,84px);font-weight:700;color:var(--acc)}
 .wish p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,24px);max-width:34ch;margin:18px auto 10px}
 .wish .from{color:var(--acc);font-weight:500}
@@ -236,7 +236,7 @@ b.nm{font-weight:700;color:var(--ink)}
 </section>
 
 <section class="wish" id="wish">
-  <div class="rv">
+  <div class="msg">
     <h2>Cảm ơn Bố Mẹ</h2>
     <div class="orn c"><i></i></div>
     <p>Các con cháu kính chúc bố mẹ luôn mạnh khỏe, hạnh phúc và mãi là chỗ dựa yêu thương của cả gia đình.</p>
@@ -248,7 +248,7 @@ b.nm{font-weight:700;color:var(--ink)}
 <div class="veil" id="veil" aria-hidden="true"></div>
 <a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
-<audio id="music" src="canon-in-d.mp3" loop preload="none"></audio>
+<audio id="music" src="canon-in-d.mp3" loop preload="auto" autoplay></audio>
 
 <script>
 {
@@ -646,6 +646,8 @@ function measure() {
   const st = [...document.querySelectorAll('.ms,.chap')];
   st.forEach(e => e.style.position = 'static');
   stops = ['hero', ...st.map(e => e), 'finale', 'album', 'wish'].map(e => (typeof e === 'string' ? $(e) : e)).map(e => Math.max(0, e.getBoundingClientRect().top + scrollY - (e.id === 'hero' ? 999 : 61)));
+  const maxY = document.documentElement.scrollHeight - innerHeight;
+  stops = [...new Set(stops.map(y => Math.round(Math.min(y, maxY))))].sort((a, b) => a - b);
   st.forEach(e => e.style.position = '');
 }
 function step() {
@@ -675,9 +677,16 @@ addEventListener('hashchange', () => { const m = (location.hash.match(/^#mau-(\w
 const audio = $('music'), play = $('play'), playT = $('playT');
 audio.volume = .7;
 const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('aria-pressed', on); playT.textContent = on ? 'Tạm dừng' : 'Phát nhạc'; };
+audio.addEventListener('play', () => setUI(true)); audio.addEventListener('pause', () => setUI(false));
 async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
 play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
 $('start').addEventListener('click', () => { if (audio.paused) startMusic(); });
+// tự phát nhạc khi mở trang; nếu trình duyệt chặn thì phát ngay lần chạm/bấm đầu tiên
+let userStopped = false;
+play.addEventListener('click', () => { userStopped = audio.paused; });
+startMusic();
+const kick = e => { if (play.contains(e.target)) return; if (!userStopped && audio.paused) startMusic(); if (!audio.paused || userStopped) ['pointerdown', 'keydown', 'touchend'].forEach(ev => removeEventListener(ev, kick, true)); };
+['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, kick, true));
 idle();
 }
 </script>
