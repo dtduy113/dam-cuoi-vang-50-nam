@@ -132,6 +132,11 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 
 .wish{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,13vh,130px) 16px clamp(70px,11vh,110px);min-height:calc(100svh - 61px);display:flex;align-items:center;justify-content:center}
 .wish>.msg{position:relative;z-index:2}
+.wish>.stage.wbg{position:absolute;inset:0;height:auto!important;z-index:0;border:0;outline:0;background:none;box-shadow:none;pointer-events:none;opacity:0;transition:opacity 2.5s ease}
+.wish>.stage.wbg.on{opacity:.5}
+.wish>.msg{transition:background 2.5s ease;border-radius:50%}
+.wish:has(>.stage.wbg.on)>.msg{background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 85%,transparent) 55%,transparent)}
+.wish>.stage.wbg::before,.wish>.stage.wbg::after,.wish>.stage.wbg .hint{display:none}
 .wish h2{font-family:var(--script);font-size:clamp(50px,7vw,84px);font-weight:700;color:var(--acc)}
 .wish p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,24px);max-width:34ch;margin:18px auto 10px}
 .wish .from{color:var(--acc);font-weight:500}
@@ -832,6 +837,18 @@ function reveal(sl, delay) {
   setTimeout(() => requestAnimationFrame(() => els.forEach(e => e.classList.add('in'))), delay);
 }
 const keyOf = sl => sl.dataset.k || (sl.id === 'wish' ? 'end' : sl.id);
+let wishT = 0, stageHome = null;
+function bgOn() {
+  if (deck[cs]?.id !== 'wish' || stage.parentNode === $('wish')) return;
+  stageHome = [stage.parentNode, stage.nextSibling];
+  stage.classList.add('wbg'); $('wish').prepend(stage); buildStage();
+  requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('on')));
+}
+function bgOff() {
+  clearTimeout(wishT);
+  if (!stageHome || stage.parentNode !== $('wish')) return;
+  stage.classList.remove('wbg', 'on'); stageHome[0].insertBefore(stage, stageHome[1]); stageHome = null; buildStage();
+}
 function go(i) {
   i = Math.max(0, Math.min(deck.length - 1, i));
   if (i === cs || busy) return Promise.resolve();
@@ -844,7 +861,9 @@ function go(i) {
   const dur = reduce ? 0 : m === 'son' ? 1750 : m === 'hong' ? 1500 : 1000;
   reveal(to, reduce ? 0 : m === 'son' ? 500 : m === 'hong' ? 650 : 450);
   const done = m === 'hong' && !reduce ? (dir === 'fwd' ? pageCurl(from, 0, 1, dur) : pageCurl(to, 1, 0, dur)) : wait(dur + 50);
-  return done.then(() => { from.classList.remove('leaving', 'fwd', 'back'); to.classList.remove('anim', 'fwd', 'back'); busy = false; });
+  clearTimeout(wishT);
+  return done.then(() => {
+    if (to.id === 'wish') wishT = setTimeout(bgOn, 5000); else bgOff(); from.classList.remove('leaving', 'fwd', 'back'); to.classList.remove('anim', 'fwd', 'back'); busy = false; });
 }
 const blocked = () => lb.open || gal.classList.contains('open') || !!document.getElementById('gate')?.matches('.show:not(.out)');
 const atEdge = (sl, d) => d > 0 ? sl.scrollTop + sl.clientHeight >= sl.scrollHeight - 2 : sl.scrollTop <= 2;
