@@ -415,8 +415,8 @@ const ALBUM = [
  ["b011.jpg", "Tháng 2/2022", 1.776],
  ["b012.jpg", "", 1.0]
 ];
-// mỗi lần mở trang, ảnh album xếp ngẫu nhiên
-for (let i = ALBUM.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ALBUM[i], ALBUM[j]] = [ALBUM[j], ALBUM[i]]; }
+// mỗi lần mở trang, ảnh album xếp ngẫu nhiên (giữ ảnh giấy đăng ký kết hôn ở đầu)
+for (let i = ALBUM.length - 1; i > 1; i--) { const j = 1 + Math.floor(Math.random() * i); [ALBUM[i], ALBUM[j]] = [ALBUM[j], ALBUM[i]]; }
 // bảng màu hoa/lụa cho từng mẫu
 const THEME = {
  nga:{petal:['#fbe3dc','#f2c2b6','#e9a596'],petal2:['#fff8ec','#f6e4c4','#e8cc98'],leaf:['#a9b892','#7e9470'],rib:['#f7e6bd','#d9b46a','#fff6dc','#c49a4a'],ph:[['#f3dcc0','#c9a27e','#8b6b4e'],['#f6e2c8','#d0a58c','#94705a'],['#ead9bd','#b9a786','#7c6a50'],['#f8e5cc','#d8b08e','#9d7556']]},
