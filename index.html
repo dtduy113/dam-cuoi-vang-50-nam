@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đám Cưới Vàng · 50 năm</title>
+<meta name="claude:search" content="Trang kỷ niệm 50 năm ngày cưới (đám cưới vàng) dạng cuộn dọc, có ba mẫu màu để chọn. Người xem cuộn qua dòng thời gian các mốc gia đình từ 1976 đến 2026, mỗi mốc có khung ảnh, năm, ngày và lời kể; cuối trang là album ảnh trôi và phóng to trong một khung lớn, kèm lời chúc. Nền sáng sang trọng với hoa và dải lụa, có nhạc nền Canon in D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Be+Vietnam+Pro:wght@300;400;500&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--serif:'Playfair Display',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif;--script:'Dancing Script','Playfair Display',cursive;
+--bg:#fbf6ec;--bg2:#f4ead6;--ink:#3d2a1c;--mute:#7a6550;--acc:#b8892f;--acc2:#e4c27a;--line:#b8892f55;--mat:#fffdf8;--on:#fff}
+body[data-mau="hong"]{--bg:#fdf2f2;--bg2:#f8e1e3;--ink:#4a2630;--mute:#8a6069;--acc:#b0636e;--acc2:#e9b8a8;--line:#b0636e55;--mat:#fffafa}
+body[data-mau="son"]{--bg:#fff8ef;--bg2:#fbe8d6;--ink:#3b1a14;--mute:#7d5a4c;--acc:#a8232a;--acc2:#d4a443;--line:#a8232a44;--mat:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;transition:background .5s}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+.t-acc{color:var(--acc)}
+button,a.btn{font:500 15px var(--sans);color:var(--on);background:var(--acc);border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.ghost{background:transparent!important;color:var(--acc)!important;border:1px solid var(--line)!important}
+button:focus-visible,a:focus-visible,figure:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* thanh trên */
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mau{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.mau button{padding:7px 14px;min-height:38px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.mau button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.mau i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0002}
+header .fam{font-size:14px;color:var(--mute);white-space:nowrap}
+header .fam b{color:var(--acc);font:600 19px var(--serif)}
+header .ctl{display:flex;gap:8px}
+header .ctl button{padding:8px 16px;min-height:40px}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:3px;background:currentColor;height:4px}
+.playing .bars i{animation:eq .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+.pick{position:fixed;right:clamp(12px,3vw,32px);top:70px;z-index:50;background:var(--mat);border:1px solid var(--line);box-shadow:0 20px 50px #3a20101f;padding:18px;width:min(340px,calc(100vw - 24px));display:none}
+.pick.open{display:block}
+.pick h4{margin:0 0 8px;font:500 17px var(--serif);color:var(--acc)}
+.pick p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.pick a{display:flex;justify-content:space-between;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding:11px 2px;font-size:15px}
+.pick a:hover{color:var(--acc)}
+
+/* trang trí: hoa và lụa (SVG do script vẽ) */
+.deco{position:absolute;pointer-events:none;z-index:0}
+.sway{animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{to{transform:rotate(2.5deg) translateY(-4px)}}
+.ribbon{position:absolute;left:-5%;top:0;height:100%;width:110%;pointer-events:none;z-index:0}
+.ribbon path{animation:flow 12s ease-in-out infinite alternate}
+@keyframes flow{to{transform:translateY(10px)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 50% 35%,var(--mat),var(--bg) 70%)}
+.hero .wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(16px,4vw,40px) clamp(60px,10vh,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 61px)}
+.eyebrow{font-family:var(--script);font-size:clamp(26px,3vw,36px);color:var(--acc)}
+.hero h1{font-size:clamp(48px,7.5vw,96px);font-weight:700;margin:6px 0 18px;color:var(--ink)}
+.hero h1 span{color:var(--acc)}
+.names{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px)}
+.names span{color:var(--acc)}
+.dates{font-family:var(--serif);font-style:italic;color:var(--acc);font-size:20px;margin:16px 0 6px}
+.hero p{color:var(--mute);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.orn{display:flex;align-items:center;gap:12px;color:var(--acc);margin:10px 0}
+.orn::before,.orn::after{content:"";height:1px;width:min(120px,22vw);background:var(--acc)}
+.orn i{width:8px;height:8px;background:var(--acc);transform:rotate(45deg)}
+.center .orn,.orn.c{justify-content:center}
+
+/* khung ảnh */
+.frame{position:relative;background:var(--mat);padding:14px;border:1px solid var(--line);box-shadow:0 24px 60px -20px #5a3a1a40}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid var(--acc2);pointer-events:none}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .frame{aspect-ratio:4/5;max-height:76svh;width:100%;margin-inline:auto;transform:rotate(1.5deg)}
+
+/* thanh năm */
+.rail{position:fixed;left:clamp(8px,2vw,26px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity .4s;pointer-events:none}
+.rail.on{opacity:1}
+.rail .y{font-family:var(--serif);color:var(--acc);font-size:13px}
+.rail .track{width:2px;height:46vh;background:var(--line);position:relative}
+.rail .fill{position:absolute;left:0;top:0;width:2px;background:var(--acc);height:0;transition:height .3s}
+.rail .dot{position:absolute;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg2);border:1px solid var(--acc)}
+.rail .dot.on{background:var(--acc)}
+.rail .now{position:absolute;left:14px;transform:translateY(-50%);font:700 15px var(--serif);color:var(--acc);white-space:nowrap;transition:top .3s}
+
+/* timeline */
+main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px clamp(56px,7vw,96px)}
+.chap{position:relative;text-align:center;padding:clamp(80px,14vh,140px) 0 clamp(40px,7vh,70px)}
+.chap .n{font-family:var(--script);font-size:30px;color:var(--acc)}
+.chap h2{font-size:clamp(38px,5.5vw,64px);margin:8px 0 12px;font-weight:700}
+.chap .yrs{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:21px}
+.chap .bud{width:180px;height:105px;margin:0 auto 8px;display:block}
+.ms{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(34px,6vh,64px) 0}
+.ms.alt .frame{order:2}
+.ms .frame{aspect-ratio:4/3;transform:rotate(-1deg)}
+.ms.alt .frame{transform:rotate(1deg)}
+.year{font-family:var(--serif);font-weight:700;font-size:clamp(56px,8vw,104px);line-height:1;color:var(--acc)}
+.date{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:19px;margin:6px 0 16px;display:flex;align-items:center;gap:10px}
+.date::before{content:"";width:40px;height:1px;background:var(--acc)}
+.ms h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.ms p{color:var(--mute);margin:0 0 18px;max-width:50ch}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--mat);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--acc)}
+.chip::before{content:"";width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}
+
+/* kết */
+.finale{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,15vh,150px) 16px;background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+.finale>.rv{position:relative;z-index:2}
+.finale .big{font:700 clamp(64px,12vw,150px)/.95 var(--serif);color:var(--acc)}
+.finale h2{font-family:var(--script);font-size:clamp(40px,5vw,60px);font-weight:700;margin:4px 0 10px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,6vw,80px);margin-top:30px}
+.stats div{font:500 clamp(44px,6vw,68px)/1 var(--serif);color:var(--ink)}
+.stats span{display:block;font:400 15px var(--sans);color:var(--mute);margin-top:8px}
+
+/* album trôi */
+.album{max-width:1300px;margin:0 auto;padding:clamp(60px,10vh,110px) clamp(16px,4vw,40px) 20px}
+.album h2{text-align:center;font-size:clamp(36px,5vw,58px);font-weight:700}
+.album .sub{text-align:center;color:var(--mute);margin:6px 0 30px}
+.stage{position:relative;isolation:isolate;height:clamp(460px,78vh,780px);background:radial-gradient(80% 70% at 50% 50%,var(--mat),var(--bg2));border:1px solid var(--acc);outline:1px solid var(--line);outline-offset:8px;overflow:hidden;box-shadow:inset 0 0 80px #5a3a1a14}
+.stage::before,.stage::after{content:"";position:absolute;width:46px;height:46px;border:2px solid var(--acc);z-index:5;pointer-events:none}
+.stage::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.stage::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.stage figure{position:absolute;left:0;top:0;margin:0;background:var(--mat);padding:7px 7px 30px;box-shadow:0 14px 30px -10px #3a20104d;cursor:zoom-in;will-change:transform;transition:box-shadow .3s}
+.stage figure img{display:block;width:100%;pointer-events:none}
+.stage figure figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 13px var(--serif);font-style:italic;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.stage figure{transition:box-shadow .3s,opacity .8s}.stage figure.swap{opacity:0}
+.stage figure:hover{box-shadow:0 0 0 2px var(--acc),0 24px 40px -10px #3a201066}
+.stage .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;font-size:13px;color:var(--mute);background:var(--mat);border:1px solid var(--line);border-radius:999px;padding:5px 14px;transition:opacity .3s}
+.stage.paused .hint{opacity:0}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
+
+.wish{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,13vh,130px) 16px clamp(70px,11vh,110px)}
+.wish>.rv{position:relative;z-index:2}
+.wish h2{font-family:var(--script);font-size:clamp(50px,7vw,84px);font-weight:700;color:var(--acc)}
+.wish p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,24px);max-width:34ch;margin:18px auto 10px}
+.wish .from{color:var(--acc);font-weight:500}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
+footer a{color:var(--acc)}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);color:#fff}
+dialog::backdrop{background:#1c120cdd;backdrop-filter:blur(4px)}
+dialog img{max-width:100%;max-height:80vh;display:block;margin:auto;border:10px solid #fffdf8;box-shadow:0 30px 80px #0008}
+dialog .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-top:14px}
+dialog .cap{font-family:var(--serif);font-style:italic;flex:1 1 100%;text-align:center;font-size:18px}
+dialog .bar button{background:#fffdf8;color:#3d2a1c}
+
+b.nm{font-weight:700;color:var(--ink)}
+.hrt{color:var(--acc);font-size:1.15em;margin:0 .15em}
+.finale .fin{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,22px);color:var(--mute);margin:4px 0 6px}
+.names b{color:var(--acc)}
+/* mốc dạng section: trượt lên rồi ghim, mốc sau phủ lên mốc trước */
+
+
+.ms{position:sticky;top:61px;min-height:calc(100svh - 61px);isolation:isolate;z-index:1;padding-block:clamp(30px,6vh,60px)}
+
+.chap{position:sticky;top:61px;z-index:1;min-height:calc(100svh - 61px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.ms,.chap{will-change:opacity}
+.cake{position:absolute;right:-2%;bottom:4%;width:min(46%,440px);height:auto;opacity:.3;z-index:-1;pointer-events:none}
+.ms.alt .cake{right:auto;left:-2%}
+.heroart{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:min(62%,780px);opacity:.45}
+.chap .chapart{right:50%;bottom:50%;transform:translate(50%,50%);width:min(60%,520px);opacity:.18}
+.ms > .frame{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.ms.rv{opacity:1;transform:none}
+.ms.rv:not(.in) > .frame{transform:translateX(-60px) rotate(-1deg);opacity:0}
+.ms.alt.rv:not(.in) > .frame{transform:translateX(60px) rotate(1deg)}
+.ms.rv > div:last-of-type{transition:transform 1s .15s cubic-bezier(.2,.7,.2,1),opacity 1s .15s}
+.ms.rv:not(.in) > div:last-of-type{transform:translateY(40px);opacity:0}
+.totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:45;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on);box-shadow:0 10px 24px -8px #3a201066;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.veil{position:fixed;inset:61px 0 0;z-index:35;background:var(--bg);opacity:0;pointer-events:none;transition:opacity 1.3s ease}
+.veil.on{opacity:1;transition-duration:1.3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-height:620px){.ms,.chap{position:relative;top:auto;min-height:0}}
+@media(prefers-reduced-motion:reduce){.ms.rv:not(.in) > *{transform:none!important;opacity:1!important}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.sway,.ribbon path,.playing .bars i{animation:none}}
+@media(max-width:820px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto}
+ .hero .frame{aspect-ratio:4/3;order:-1;max-width:560px}
+ .ms{grid-template-columns:minmax(0,1fr)}.ms.alt .frame{order:0}
+ .cake{width:70%;bottom:2%;opacity:.16}
+ .ms,.chap{position:relative;top:auto;min-height:0}
+ main{padding-left:clamp(40px,10vw,60px)}
+ header .fam span,.rail .now{display:none}
+ .deco svg:not(.ribbon){width:170px;height:auto}
+}
+@media(max-width:600px){.mau span,header .fam{display:none}.mau{flex:1 1 100%}header .ctl{margin-left:auto}
+}
+</style>
+</head>
+<body data-mau="son">
+<header id="top">
+  <div class="mau" role="group" aria-label="Chọn mẫu màu">
+    <button data-m="nga" aria-pressed="false"><i style="background:#e4c27a"></i>Mẫu 1<span> · Ngà và vàng</span></button>
+    <button data-m="hong" aria-pressed="false"><i style="background:#f0b5bf"></i>Mẫu 2<span> · Hồng phấn</span></button>
+    <button data-m="son" aria-pressed="true"><i style="background:#c8323a"></i>Mẫu 3<span> · Đỏ son hỷ</span></button>
+  </div>
+  <div class="fam"><span>Gia đình </span><b id="famN">2</b><span> thành viên</span></div>
+  <div class="ctl">
+    <button id="play" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playT">Phát nhạc</span></button>
+    <button class="ghost" id="auto" aria-pressed="true" title="Tự chuyển sang khung tiếp theo sau 5 giây để yên">Tự chạy: Bật</button>
+    <button class="ghost" id="more" aria-expanded="false">Bản khác</button>
+  </div>
+</header>
+<div class="pick" id="pick" role="dialog" aria-label="Chọn bản nhạc khác">
+  <h4>Nghe trên Spotify</h4>
+  <p>Spotify không cho phát bên trong trang này. Bấm một mục để mở trong Spotify, rồi tắt nhạc ở đây.</p>
+  <div id="spList"></div>
+</div>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Kỷ niệm 50 năm ngày cưới của Bố Mẹ</div>
+      <h1>Đám Cưới <span>Vàng</span></h1>
+      <div class="names">Bố <span><b>Đào Ngọc Nha</b></span> &amp; Mẹ <span><b>Lê Thị Hương</b></span></div>
+      <div class="dates">14 · 12 · 1976 &nbsp;–&nbsp; 14 · 12 · 2026</div>
+      <div class="orn"><i></i></div>
+      <p>50 năm, ba thế hệ, mười ba thành viên. Mời cả nhà cùng cuộn xuống để đi lại hành trình của bố mẹ.</p>
+      <div class="cta"><a class="btn" href="#c1" id="start">Bắt đầu hành trình</a><a class="btn ghost" href="#album">Xem album</a></div>
+    </div>
+    <div class="frame rv"><img id="heroImg" alt="Ảnh cưới của bố mẹ"></div>
+  </div>
+</section>
+
+<nav class="rail" id="rail" aria-hidden="true">
+  <div class="y">1976</div>
+  <div class="track" id="track"><div class="fill" id="fill"></div><div class="now" id="now"></div></div>
+  <div class="y">2026</div>
+</nav>
+
+<main id="tl"></main>
+
+<section class="finale" id="finale" data-year="2026" data-fam="13">
+  <div class="rv">
+    <div class="big">50 năm</div>
+    <h2>bên nhau</h2>
+    <p class="fin">Nửa thế kỷ yêu thương, ba thế hệ, mười ba thành viên.</p>
+    <div class="orn c"><i></i></div>
+    <div class="stats"><div>3<span>thế hệ</span></div><div>13<span>thành viên</span></div><div>18.262<span>ngày bên nhau</span></div></div>
+  </div>
+</section>
+
+<section class="album" id="album">
+  <h2>Album <span class="t-acc">gia đình</span></h2>
+  <div class="sub">91 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<section class="wish" id="wish">
+  <div class="rv">
+    <h2>Cảm ơn Bố Mẹ</h2>
+    <div class="orn c"><i></i></div>
+    <p>Các con cháu kính chúc bố mẹ luôn mạnh khỏe, hạnh phúc và mãi là chỗ dựa yêu thương của cả gia đình.</p>
+    <div class="from">Các con và các cháu</div>
+  </div>
+</section>
+<footer>Nhạc nền: Canon in D, Johann Pachelbel (bản hòa âm riêng cho trang này) · <a href="#hero" class="gotop">Lên đầu trang</a></footer>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+<a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
+<audio id="music" src="canon-in-d.mp3" loop preload="none"></audio>
+
+<script>
+{
+const CH = [{"id": "c1", "n": "Chương I", "t": "Chung đôi", "y": "1976"}, {"id": "c2", "n": "Chương II", "t": "Các con chào đời", "y": "1979 – 1987"}, {"id": "c3", "n": "Chương III", "t": "Các con trưởng thành", "y": "1997 – 2005", "art": "grad"}, {"id": "c4", "n": "Chương IV", "t": "Thế hệ thứ ba", "y": "2007 – 2016"}, {"id": "c5", "n": "Chương V", "t": "Niềm vui mới", "y": "2025"}];
+// chương, ngày, năm, tiêu đề, nội dung, số thành viên, ảnh, loại nền, dòng phụ (lấy từ Google Sheet)
+const MS = [
+ ["c1", "14/12/1976", 1976, "Ngày cưới", "Ngày bố mẹ nên duyên vợ chồng, khởi đầu cho một mái nhà chung của chúng ta.", 2, "", "wed", "Gia đình 2 thành viên"],
+ ["c2", "22/10/1979", 1979, "Con trai cả chào đời", "Bố mẹ đón con trai đầu lòng Đào Ngọc Trung.", 3, "", "born", "Gia đình 3 thành viên"],
+ ["c2", "25/06/1982", 1982, "Con gái thứ hai chào đời", "Bố mẹ đón thêm con gái Đào Lê Lan.", 4, "", "born", "Gia đình 4 thành viên"],
+ ["c2", "11/03/1987", 1987, "Con trai út chào đời", "Con trai út Đào Tư Duy ra đời, ngôi nhà đủ đầy tiếng cười của ba anh em.", 5, "", "born", "Gia đình 5 thành viên"],
+ ["c3", "", 1997, "Anh cả vào đại học", "Người con cả bắt đầu học đại học, đánh dấu chặng đường các con lớn khôn và trưởng thành.", 5, "", "grad", ""],
+ ["c3", "26/11/2005", 2005, "Con trai cả lập gia đình", "Đào Ngọc Trung ❤️ Hoàng Thu Phương. Gia đình đón thành viên mới đầu tiên.", 6, "", "wed", "Gia đình 6 thành viên"],
+ ["c4", "14/10/2007", 2007, "Cháu nội đầu tiên", "Cháu Đào Ngọc Đức chào đời, mở ra thế hệ thứ ba của gia đình.", 7, "", "born", "Gia đình 7 thành viên"],
+ ["c4", "06/10/2013", 2013, "Con trai út lập gia đình", "Đào Tư Duy ❤️ Trần Thanh Hương.", 8, "photos/a024.jpg", "wed", "Gia đình 8 thành viên"],
+ ["c4", "16/10/2014", 2014, "Đón cháu nội Bảo Linh", "Cháu Đào Ngọc Bảo Linh chào đời.", 9, "", "born", "Gia đình 9 thành viên"],
+ ["c4", "31/01/2016", 2016, "Đón cháu nội Bảo Anh", "Cháu Đào Ngọc Bảo Anh chào đời.", 10, "", "born", "Gia đình 10 thành viên"],
+ ["c4", "19/08/2016", 2016, "Đón cháu nội Tuấn Minh", "Cháu Đào Tuấn Minh chào đời.", 11, "", "born", "Gia đình 11 thành viên"],
+ ["c5", "01/05/2025", 2025, "Con gái thứ hai lập gia đình", "Đào Lê Lan ❤️ Đoàn Quang Tú, về chung một nhà.", 12, "photos/a066.jpg", "wed", "Gia đình 12 thành viên"],
+ ["c5", "29/07/2025", 2025, "Đón cháu ngoại Linh Đan", "Bé Đoàn Linh Đan chào đời, cháu ngoại đầu tiên của ông bà.", 13, "photos/a092.jpg", "born", "Gia đình 13 thành viên"]
+];
+const ALBUM = [
+ ["a008.jpg", "Tháng 6/2015", 0.75],
+ ["a009.jpg", "Tháng 3/2018", 1.776],
+ ["a010.jpg", "Tháng 2/2019", 0.75],
+ ["a001.jpg", "", 1.333],
+ ["a038.jpg", "Tháng 2/2019", 1.776],
+ ["a039.jpg", "Tháng 2/2019", 1.776],
+ ["a040.jpg", "Tháng 2/2019", 1.776],
+ ["a002.jpg", "", 1.333],
+ ["a041.jpg", "Tháng 2/2019", 1.776],
+ ["a042.jpg", "Tháng 2/2019", 1.776],
+ ["a043.jpg", "Tháng 2/2019", 1.776],
+ ["a004.jpg", "", 0.75],
+ ["a044.jpg", "Tháng 2/2019", 1.776],
+ ["a045.jpg", "Tháng 2/2019", 1.776],
+ ["a061.jpg", "Tháng 2/2019", 0.75],
+ ["a005.jpg", "", 0.75],
+ ["a011.jpg", "Tháng 5/2019", 1.333],
+ ["a046.jpg", "Tháng 5/2019", 1.333],
+ ["a087.jpg", "Tháng 5/2019", 1.778],
+ ["a007.jpg", "", 0.75],
+ ["a013.jpg", "Tháng 9/2019", 1.334],
+ ["a014.jpg", "Tháng 9/2019", 1.333],
+ ["a090.jpg", "Tháng 9/2019", 1.481],
+ ["a016.jpg", "", 1.333],
+ ["a047.jpg", "Tháng 1/2020", 1.766],
+ ["a048.jpg", "Tháng 1/2020", 1.766],
+ ["a049.jpg", "Tháng 1/2020", 1.766],
+ ["a017.jpg", "", 1.333],
+ ["a050.jpg", "Tháng 1/2020", 1.766],
+ ["a051.jpg", "Tháng 1/2020", 1.766],
+ ["a052.jpg", "Tháng 1/2020", 1.766],
+ ["a054.jpg", "", 1.499],
+ ["a053.jpg", "Tháng 1/2020", 1.766],
+ ["a086.jpg", "Tháng 1/2020", 1.766],
+ ["a088.jpg", "Tháng 1/2020", 1.766],
+ ["a055.jpg", "", 1.335],
+ ["a089.jpg", "Tháng 1/2020", 1.766],
+ ["a058.jpg", "Tháng 2/2020", 1.333],
+ ["a015.jpg", "Tháng 4/2020", 2.111],
+ ["a056.jpg", "", 0.75],
+ ["a062.jpg", "Tháng 4/2020", 1.333],
+ ["a063.jpg", "Tháng 4/2020", 1.333],
+ ["a067.jpg", "Tháng 8/2020", 1.333],
+ ["a057.jpg", "", 1.001],
+ ["a068.jpg", "Tháng 8/2020", 1.333],
+ ["a018.jpg", "Tháng 2/2021", 1.778],
+ ["a019.jpg", "Tháng 2/2021", 0.751],
+ ["a060.jpg", "", 1.333],
+ ["a020.jpg", "Tháng 2/2021", 0.562],
+ ["a021.jpg", "Tháng 2/2021", 1.778],
+ ["a022.jpg", "Tháng 2/2021", 1.778],
+ ["a064.jpg", "", 0.75],
+ ["a023.jpg", "Tháng 2/2021", 1.778],
+ ["a024.jpg", "Tháng 2/2021", 0.751],
+ ["a074.jpg", "Tháng 1/2022", 1.333],
+ ["a065.jpg", "", 1.5],
+ ["a025.jpg", "Tháng 2/2022", 1.776],
+ ["a026.jpg", "Tháng 2/2022", 1.776],
+ ["a027.jpg", "Tháng 2/2022", 1.776],
+ ["a071.jpg", "", 1.335],
+ ["a028.jpg", "Tháng 2/2022", 1.776],
+ ["a029.jpg", "Tháng 2/2022", 1.776],
+ ["a030.jpg", "Tháng 2/2022", 1.776],
+ ["a073.jpg", "", 0.75],
+ ["a031.jpg", "Tháng 2/2022", 1.776],
+ ["a032.jpg", "Tháng 2/2022", 1.776],
+ ["a033.jpg", "Tháng 2/2022", 1.776],
+ ["a075.jpg", "", 1.333],
+ ["a034.jpg", "Tháng 2/2022", 0.562],
+ ["a035.jpg", "Tháng 2/2022", 1.776],
+ ["a059.jpg", "Tháng 6/2022", 1.333],
+ ["a076.jpg", "", 1.333],
+ ["a081.jpg", "Tháng 11/2022", 0.75],
+ ["a036.jpg", "Tháng 1/2023", 1.776],
+ ["a037.jpg", "Tháng 1/2023", 1.776],
+ ["a077.jpg", "", 1.333],
+ ["a069.jpg", "Tháng 4/2023", 0.75],
+ ["a078.jpg", "Tháng 7/2023", 1.333],
+ ["a079.jpg", "Tháng 7/2023", 1.333],
+ ["a082.jpg", "", 1.333],
+ ["a003.jpg", "Tháng 2/2024", 0.75],
+ ["a070.jpg", "Tháng 2/2024", 1.333],
+ ["a072.jpg", "Tháng 2/2024", 0.75],
+ ["a084.jpg", "", 0.749],
+ ["a080.jpg", "Tháng 12/2024", 0.75],
+ ["a083.jpg", "Tháng 1/2025", 1.333],
+ ["a066.jpg", "Tháng 5/2025", 1.501],
+ ["a085.jpg", "", 0.75],
+ ["a091.jpg", "", 0.75],
+ ["a092.jpg", "", 0.75],
+ ["a093.jpg", "", 1.333]
+];
+const SPOTIFY = [
+ ['Canon In D - Piano & Cello (Benny Martin, The Wong Janice)','https://open.spotify.com/track/6H3zH7j2izbhiKwq7yQTJa'],
+ ['Tìm "Canon in D" (tất cả bản)','https://open.spotify.com/search/canon%20in%20d'],
+ ['Bản piano','https://open.spotify.com/search/canon%20in%20d%20piano'],
+ ['Bản dàn dây, dàn nhạc','https://open.spotify.com/search/pachelbel%20canon%20orchestra'],
+ ['Bản guitar','https://open.spotify.com/search/canon%20in%20d%20guitar']
+];
+// bảng màu hoa/lụa cho từng mẫu
+const THEME = {
+ nga:{petal:['#fbe3dc','#f2c2b6','#e9a596'],petal2:['#fff8ec','#f6e4c4','#e8cc98'],leaf:['#a9b892','#7e9470'],rib:['#f7e6bd','#d9b46a','#fff6dc','#c49a4a'],ph:[['#f3dcc0','#c9a27e','#8b6b4e'],['#f6e2c8','#d0a58c','#94705a'],['#ead9bd','#b9a786','#7c6a50'],['#f8e5cc','#d8b08e','#9d7556']]},
+ hong:{petal:['#ffe3ea','#f6b8c6','#e88aa0'],petal2:['#fff5f3','#fbd9d4','#f0b9ae'],leaf:['#b4c4a6','#8aa37e'],rib:['#fbe0e3','#e9b3b9','#fff3f4','#c98a92'],ph:[['#fbe0e2','#e3a9b0','#a7737b'],['#fde6e0','#e7b4a6','#ab7f73'],['#f6e1e6','#cfa9b4','#94707d'],['#fde9e4','#ecbcb0','#b38378']]},
+ son:{petal:['#f8b3a6','#e5584c','#b3262b'],petal2:['#ffe9d6','#f6c59a','#e39a5c'],leaf:['#9fb28a','#6d8a5e'],rib:['#e4555a','#a8232a','#f58c8c','#7e1519'],ph:[['#f9dcc2','#d59f7a','#93603f'],['#fbe2c9','#dba585','#9a6a4b'],['#f1d9be','#c4a17e','#866446'],['#fde3c8','#e1a983','#a26c48']]}
+};
+let T = THEME.son;
+const NAMES = ['Đào Ngọc Nha','Lê Thị Hương','Đào Ngọc Trung','Đào Lê Lan','Đào Tư Duy','Hoàng Thu Phương','Đào Ngọc Đức','Trần Thanh Hương','Đào Ngọc Bảo Linh','Đào Ngọc Bảo Anh','Đào Tuấn Minh','Đoàn Quang Tú','Đoàn Linh Đan','Bảo Linh','Bảo Anh','Tuấn Minh','Linh Đan','Trung','Duy','Lan','Đức','Phương','Tú'];
+const NRE = new RegExp('(?<!\\p{L})(' + [...NAMES].sort((a, b) => b.length - a.length).join('|') + ')(?!\\p{L})', 'gu');
+const nb = t => esc(t).replace(NRE, '<b class="nm">$1</b>').replace(/\s*❤️?\s*/gu, ' <span class="hrt" aria-label="và">♥</span> ');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let uid = 0;
+
+// một bông hoa: các lớp cánh xoay quanh tâm
+function flower(cx, cy, r, pal, rot = 0) {
+  const id = 'g' + (uid++);
+  let s = `<defs><radialGradient id="${id}" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="${pal[2]}"/><stop offset=".55" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[0]}"/></radialGradient></defs><g transform="translate(${cx} ${cy}) rotate(${rot})">`;
+  const layers = [[7, 1, 0], [6, .78, 25], [5, .56, 10], [4, .36, 40]];
+  for (const [n, k, off] of layers) for (let i = 0; i < n; i++) {
+    const a = off + i * 360 / n, w = r * k * .62, h = r * k;
+    s += `<path d="M0 0 C ${-w} ${-h * .35} ${-w * .8} ${-h} 0 ${-h} C ${w * .8} ${-h} ${w} ${-h * .35} 0 0Z" fill="url(#${id})" stroke="${pal[2]}" stroke-opacity=".25" transform="rotate(${a})"/>`;
+  }
+  return s + `<circle r="${r * .12}" fill="${pal[2]}" opacity=".7"/></g>`;
+}
+function leaf(x, y, len, ang, c) {
+  return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0 C ${len * .3} ${-len * .22} ${len * .7} ${-len * .2} ${len} 0 C ${len * .7} ${len * .2} ${len * .3} ${len * .22} 0 0Z" fill="${c}"/><path d="M0 0 L ${len * .92} 0" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></g>`;
+}
+// bó hoa góc
+function bouquet(w, h, flip) {
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"${flip ? ' style="transform:scaleX(-1)"' : ''}>`;
+  const L = T.leaf;
+  s += leaf(60, 120, 150, -20, L[0]) + leaf(90, 170, 170, 15, L[1]) + leaf(160, 70, 130, -60, L[1]) + leaf(200, 150, 140, 30, L[0]) + leaf(40, 210, 120, 60, L[0]);
+  s += flower(95, 105, 62, T.petal, 10) + flower(185, 70, 44, T.petal2, 40) + flower(170, 165, 50, T.petal, -20) + flower(55, 190, 34, T.petal2, 5) + flower(240, 120, 28, T.petal, 70);
+  for (let i = 0; i < 9; i++) s += `<circle cx="${120 + Math.cos(i) * 110}" cy="${120 + Math.sin(i * 1.7) * 90}" r="${3 + (i % 3)}" fill="${T.petal2[1]}"/>`;
+  return s + '</svg>';
+}
+// dải lụa: hai dải sóng đan nhau, gradient tạo độ bóng
+function ribbon(w, h, seed) {
+  const r = T.rib, id = 'r' + (uid++);
+  const wave = (y0, a, ph, th) => {
+    let top = '', bot = '';
+    for (let i = 0; i <= 24; i++) {
+      const x = i / 24 * w, y = y0 + Math.sin(i / 24 * Math.PI * 2.2 + ph) * a;
+      const t = th * (0.55 + 0.45 * Math.cos(i / 24 * Math.PI * 4 + ph));
+      top += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + (y - t).toFixed(1);
+      bot = ' L' + x.toFixed(1) + ' ' + (y + t).toFixed(1) + bot;
+    }
+    return top + bot + 'Z';
+  };
+  return `<svg class="ribbon" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">${[0, .18, .33, .5, .66, .82, 1].map((o, i) => `<stop offset="${o}" stop-color="${r[i % 4]}"/>`).join('')}</linearGradient></defs><path d="${wave(h * .5, h * .22, seed, h * .1)}" fill="url(#${id})" opacity=".85"/><path d="${wave(h * .55, h * .18, seed + 2.3, h * .05)}" fill="url(#${id})" opacity=".55"/></svg>`;
+}
+function bud() {
+  return `<svg class="bud" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">${leaf(120, 95, 80, 200, T.leaf[0])}${leaf(120, 95, 80, -20, T.leaf[1])}${flower(120, 88, 40, T.petal, 0)}</svg>`;
+}
+
+// bánh kem chào đời (nền mờ phía sau mốc)
+function cake(k) {
+  const c = T.petal, l = T.petal2, a = T.rib[1];
+  let s = `<svg class="cake" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="200" cy="395" rx="170" ry="18" fill="${a}" opacity=".35"/><rect x="40" y="370" width="320" height="14" rx="7" fill="${a}"/>`;
+  const tiers = [[60, 280, 280, 90, c[1]], [95, 200, 210, 80, l[1]], [130, 130, 140, 70, c[0]]];
+  for (const [x, y, w, h, col] of tiers) {
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}"/><path d="M${x} ${y + 16} ${Array.from({length: 7}, (_, i) => `Q ${x + w / 7 * (i + .5)} ${y + 40 + (i % 2) * 12} ${x + w / 7 * (i + 1)} ${y + 16}`).join(' ')} V ${y + 6} Q ${x + w / 2} ${y - 8} ${x} ${y + 6}Z" fill="#fffaf3"/>`;
+    for (let i = 0; i < 6; i++) s += `<circle cx="${x + 18 + i * (w - 36) / 5}" cy="${y + h - 16}" r="5" fill="${a}" opacity=".8"/>`;
+  }
+  for (let i = 0; i < 3; i++) { const x = 168 + i * 32; s += `<rect x="${x - 5}" y="78" width="10" height="52" rx="3" fill="${i % 2 ? a : c[2]}"/><path d="M${x} 50 C ${x + 11} 64 ${x + 8} 76 ${x} 78 C ${x - 8} 76 ${x - 11} 64 ${x} 50Z" fill="#ffc44d"/><path d="M${x} 62 C ${x + 4} 68 ${x + 3} 74 ${x} 75 C ${x - 3} 74 ${x - 4} 68 ${x} 62Z" fill="#fff3c4"/>`; }
+  s += flower(95, 285, 26, T.petal, 10) + flower(312, 290, 22, T.petal2, 40) + flower(150, 205, 18, T.petal2, 0) + flower(262, 207, 18, T.petal, 20);
+  return s + '</svg>';
+}
+
+// nhẫn cưới lồng nhau và trái tim
+function rings() {
+  const a = T.rib[1], g = T.acc2 || T.rib[0], c = T.petal;
+  const heart = (x, y, r, col, o) => `<path transform="translate(${x} ${y}) scale(${r / 20})" d="M0 18 C -26 0 -22 -20 -8 -20 C -3 -20 0 -16 0 -12 C 0 -16 3 -20 8 -20 C 22 -20 26 0 0 18Z" fill="${col}" opacity="${o}"/>`;
+  return `<svg class="cake" viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="rg${uid++}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#e2b65c"/><stop offset="1" stop-color="#a87a2c"/></linearGradient></defs>
+  ${heart(210, 200, 170, c[0], .9)}${heart(210, 200, 130, c[1], .5)}
+  ${heart(70, 80, 26, c[2], .7)}${heart(355, 95, 20, c[1], .8)}${heart(60, 320, 18, c[1], .7)}${heart(360, 320, 28, c[2], .6)}${heart(320, 40, 12, c[2], .6)}
+  <g fill="none" stroke-width="20"><circle cx="170" cy="215" r="70" stroke="url(#rg${uid - 1})"/><circle cx="250" cy="215" r="70" stroke="url(#rg${uid - 1})"/></g>
+  <circle cx="170" cy="215" r="70" fill="none" stroke="#fff8e0" stroke-width="3" stroke-dasharray="60 380" opacity=".9"/>
+  <path d="M170 215 m -70 0 a 70 70 0 0 1 70 -70" fill="none" stroke="url(#rg${uid - 1})" stroke-width="20"/>
+  <g transform="translate(170 132)"><path d="M-16 0 L0 -20 L16 0 L0 16Z" fill="#f4fbff" stroke="#b9d6e6" stroke-width="2"/><path d="M-16 0 H16 M0 -20 V16" stroke="#cfe6f2" stroke-width="1.5"/></g>
+  </svg>`;
+}
+// tốt nghiệp: mũ cử nhân, sách, bằng
+function grad() {
+  const a = T.rib[1], c = T.petal, l = T.petal2, ink = '#3d2a1c';
+  const book = (x, y, w, h, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${col}"/><rect x="${x + 6}" y="${y + 4}" width="${w - 12}" height="${h - 8}" fill="#fffaf0" opacity=".85"/><rect x="${x}" y="${y}" width="10" height="${h}" rx="3" fill="${col}"/>`;
+  return `<svg class="cake" viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <ellipse cx="210" cy="372" rx="180" ry="16" fill="${a}" opacity=".3"/>
+  ${book(60, 300, 260, 60, c[2])}${book(80, 248, 230, 54, l[2])}${book(70, 200, 245, 50, T.leaf[1])}
+  <g transform="rotate(-8 300 160)"><rect x="250" y="120" width="140" height="44" rx="22" fill="#fffaf0" stroke="${a}" stroke-width="3"/><circle cx="252" cy="142" r="22" fill="#f6ead2" stroke="${a}" stroke-width="3"/><rect x="300" y="116" width="18" height="52" fill="${c[2]}"/><path d="M309 168 l-10 26 l10 -6 l10 6Z" fill="${c[2]}"/></g>
+  <g transform="translate(190 150) rotate(-6)"><path d="M-110 0 L0 -48 L110 0 L0 48Z" fill="${ink}"/><path d="M-60 22 V62 Q0 92 60 62 V22 L0 48Z" fill="${ink}" opacity=".88"/><circle cx="0" cy="0" r="7" fill="${a}"/><path d="M0 0 L80 20 L84 78" stroke="${a}" stroke-width="4" fill="none"/><path d="M76 78 h16 l-4 28 h-8Z" fill="${a}"/></g>
+  ${flower(70, 190, 22, T.petal, 0)}${flower(350, 290, 18, T.petal2, 20)}
+  </svg>`;
+}
+const ART = {born: cake, wed: rings, grad: grad};
+
+// ảnh minh họa SVG
+function ph(label, ratio, i) {
+  const w = 800, h = Math.round(w / ratio), p = T.ph[i % 4], g = h * .62;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><circle cx="${w * .7}" cy="${h * .3}" r="${h * .1}" fill="#fffaf0" opacity=".9"/><path d="M0 ${g} Q ${w * .25} ${g - h * .08} ${w * .5} ${g} T ${w} ${g - h * .04} V ${h} H 0Z" fill="${p[2]}" opacity=".55"/><path d="M0 ${g + h * .1} Q ${w * .3} ${g + h * .02} ${w * .6} ${g + h * .1} T ${w} ${g + h * .08} V ${h} H 0Z" fill="${p[2]}" opacity=".85"/><g fill="#4a3426" opacity=".85"><circle cx="${w * .46}" cy="${g - h * .2}" r="${h * .05}"/><rect x="${w * .46 - h * .06}" y="${g - h * .15}" width="${h * .12}" height="${h * .27}" rx="${h * .05}"/><circle cx="${w * .55}" cy="${g - h * .23}" r="${h * .052}"/><rect x="${w * .55 - h * .062}" y="${g - h * .175}" width="${h * .124}" height="${h * .3}" rx="${h * .05}"/></g><text x="${w / 2}" y="${h - 28}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#fffaf0">${esc(label)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const $ = id => document.getElementById(id);
+function decorate() {
+  document.querySelectorAll('.deco,.ribbon').forEach(e => e.remove());
+  const add = (sel, html, css) => { const el = document.querySelector(sel); el.insertAdjacentHTML('afterbegin', `<div class="deco" style="${css}">${html}</div>`); };
+  const hero = $('hero');
+  hero.insertAdjacentHTML('afterbegin', `<div class="deco" style="left:0;right:0;top:74%;height:170px">${ribbon(1400, 180, 0.4)}</div>`);
+  add('#hero', `<div class="sway">${bouquet(300, 260)}</div>`, 'left:-90px;top:-80px;z-index:1');
+  add('#hero', `<div class="sway" style="animation-delay:-4s">${bouquet(300, 260, true)}</div>`, 'right:-70px;bottom:-70px;z-index:1;transform:rotate(180deg)');
+  add('#hero', rings().replace('class="cake"', 'class="cake heroart"'), 'inset:0;z-index:1');
+  add('#finale', `<div style="position:relative;height:160px">${ribbon(1400, 160, 2)}</div>`, 'left:0;right:0;top:38%');
+  add('#finale', `<div class="sway">${bouquet(280, 240)}</div>`, 'left:-30px;bottom:-30px;transform:rotate(-90deg)');
+  add('#finale', `<div class="sway">${bouquet(280, 240, true)}</div>`, 'right:-30px;top:-20px;transform:rotate(90deg)');
+  add('#wish', `<div class="sway">${bouquet(280, 240)}</div>`, 'left:-40px;top:-20px');
+  add('#wish', `<div class="sway" style="animation-delay:-3s">${bouquet(280, 240, true)}</div>`, 'right:-40px;bottom:-30px;transform:rotate(180deg)');
+  add('#wish', `<div style="position:relative;height:120px">${ribbon(1400, 120, 4)}</div>`, 'left:0;right:0;bottom:30px');
+}
+
+function build() {
+  $('heroImg').src = 'photos/a007.jpg';
+  let html = '', k = 0;
+  for (const c of CH) {
+    html += `<section class="chap rv" id="${c.id}">${c.art ? ART[c.art]().replace('class="cake"', 'class="cake chapart"') : ''}${bud()}<div class="n">${esc(c.n)}</div><h2>${esc(c.t)}</h2><div class="yrs">${esc(c.y)}</div><div class="orn c"><i></i></div></section>`;
+    for (const m of MS.filter(m => m[0] === c.id)) {
+      const [, d, y, t, p, f, img, kind, chip] = m;
+      html += `<article class="ms rv${k % 2 ? ' alt' : ''}${kind ? ' ' + kind : ''}" data-year="${y}" data-fam="${f}">${kind ? ART[kind](k) : ''}<div class="frame"><img loading="lazy" alt="${esc(t)}" src="${img ? esc(img) : ph('Ảnh ' + y, 4 / 3, k)}"></div><div><div class="year">${y}</div><div class="date">${esc(d || 'Năm ' + y)}</div><h3>${nb(t)}</h3><p>${nb(p)}</p>${chip ? `<span class="chip">${esc(chip)}</span>` : ''}</div></article>`;
+      k++;
+    }
+  }
+  $('tl').innerHTML = html;
+  document.querySelectorAll('.rv').forEach(el => { if (el.classList.contains('in')) return; io.observe(el); });
+  buildStage();
+  decorate();
+  marks = [...document.querySelectorAll('[data-year]')];
+  secs = [...document.querySelectorAll('#tl > .chap, #tl > .ms')];
+  upd();
+  setTimeout(() => { measure(); fade(); }, 50);
+}
+
+// hiện dần khi cuộn
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// ---- album trôi ----
+const stage = $('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let items = [], paused = false, visible = false, last = 0;
+let nextPic = 0, rotT = 0, rotSlot = 0;
+function slotCount(W, H) { return Math.max(6, Math.min(16, Math.round(W * H / 52000))); }
+function fillSlot(o, idx) {
+  const a = ALBUM[idx];
+  o.idx = idx; o.f.dataset.i = idx;
+  const w = o.base * (a[2] >= 1.3 ? 1.15 : a[2] <= .8 ? .8 : .95);
+  o.w = w; o.h = w / a[2] + 37; o.f.style.width = w + 'px';
+  o.f.innerHTML = `<img alt="${esc(a[1] || 'Ảnh gia đình')}" decoding="async" src="photos/t/${a[0]}"><figcaption>${esc(a[1] || 'Kỷ niệm gia đình')}</figcaption>`;
+}
+function buildStage() {
+  stage.querySelectorAll('figure').forEach(f => f.remove());
+  const W = stage.clientWidth, H = stage.clientHeight, n = Math.min(ALBUM.length, slotCount(W, H));
+  const base = Math.max(110, Math.min(220, W / 6));
+  const cols = Math.max(2, Math.round(Math.sqrt(n * W / H))), rows = Math.ceil(n / cols);
+  nextPic = 0;
+  items = Array.from({length: n}, (_, i) => {
+    const f = document.createElement('figure');
+    f.tabIndex = 0;
+    stage.appendChild(f);
+    const o = {f, base};
+    fillSlot(o, nextPic++ % ALBUM.length);
+    const cx = (i % cols + .5) / cols * W, cy = (Math.floor(i / cols) + .5) / rows * H;
+    const sp = 12 + Math.random() * 12, ang = Math.random() * 6.28;
+    return Object.assign(o, {x: cx - o.w / 2, y: cy - o.h / 2, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ph: Math.random() * 6.28, rot: (Math.random() - .5) * 10, s: 1});
+  });
+  place(0);
+}
+// thay dần ảnh trong khung để lần lượt hiện hết album
+function rotate() {
+  if (paused || !visible || items.length >= ALBUM.length) return;
+  const o = items[rotSlot++ % items.length];
+  o.f.classList.add('swap');
+  setTimeout(() => { fillSlot(o, nextPic++ % ALBUM.length); requestAnimationFrame(() => o.f.classList.remove('swap')); }, 800);
+}
+setInterval(rotate, 2600);
+function place(dt) {
+  const W = stage.clientWidth, H = stage.clientHeight, t = performance.now() / 1000;
+  for (const o of items) {
+    if (dt) {
+      o.x += o.vx * dt; o.y += o.vy * dt;
+      if (o.x < -o.w * .25 && o.vx < 0 || o.x > W - o.w * .75 && o.vx > 0) o.vx *= -1;
+      if (o.y < -o.h * .2 && o.vy < 0 || o.y > H - o.h * .8 && o.vy > 0) o.vy *= -1;
+    }
+    o.s = 0.86 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.45 + o.ph));
+    o.f.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px) rotate(${(o.rot + Math.sin(t * .3 + o.ph) * 2).toFixed(2)}deg) scale(${o.s.toFixed(3)})`;
+    o.f.style.zIndex = Math.round(o.s * 100);
+  }
+}
+function loop(ts) {
+  const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts;
+  if (!paused && visible && !reduce) place(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+stage.addEventListener('mouseenter', () => { paused = true; stage.classList.add('paused'); });
+stage.addEventListener('mouseleave', () => { paused = false; stage.classList.remove('paused'); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { buildStage(); measure(); }, 250); });
+
+// phóng to ảnh
+const lb = $('lb'), lbImg = $('lbImg'), lbCap = $('lbCap');
+let cur = 0;
+const show = i => { cur = (i + ALBUM.length) % ALBUM.length; const a = ALBUM[cur]; lbImg.src = 'photos/' + a[0]; lbImg.alt = a[1] || 'Ảnh gia đình'; lbCap.textContent = `Ảnh ${cur + 1} / ${ALBUM.length}` + (a[1] ? ' · ' + a[1] : ''); };
+const openLb = i => { paused = true; show(i); try { lb.showModal(); } catch (e) { lb.setAttribute('open', ''); } };
+stage.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openLb(+f.dataset.i); });
+stage.addEventListener('keydown', e => { const f = e.target.closest('figure'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(+f.dataset.i); } });
+$('lbPrev').onclick = () => show(cur - 1);
+$('lbNext').onclick = () => show(cur + 1);
+$('lbClose').onclick = () => lb.close();
+lb.addEventListener('close', () => { paused = stage.matches(':hover'); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+// thanh năm + số thành viên
+const Y0 = 1976, Y1 = 2026, track = $('track'), fill = $('fill'), now = $('now'), rail = $('rail'), famN = $('famN');
+const pos = y => (y - Y0) / (Y1 - Y0) * 100;
+track.insertAdjacentHTML('beforeend', [...new Set(MS.map(m => m[2]).concat(Y1))].map(y => `<div class="dot" data-y="${y}" style="top:${pos(y)}%"></div>`).join(''));
+const dots = [...track.querySelectorAll('.dot')];
+let marks = [], ticking = false;
+function upd() {
+  ticking = false;
+  fade();
+  const mid = innerHeight * .55;
+  let act = null;
+  for (const m of marks) if (m.getBoundingClientRect().top < mid) act = m;
+  rail.classList.toggle('on', !!act && $('album').getBoundingClientRect().top > mid);
+  const y = act ? +act.dataset.year : Y0;
+  fill.style.height = pos(y) + '%'; now.style.top = pos(y) + '%'; now.textContent = act ? y : '';
+  dots.forEach(d => d.classList.toggle('on', +d.dataset.y <= y));
+  famN.textContent = act ? act.dataset.fam : 2;
+}
+const totop = $('totop');
+addEventListener('scroll', () => { totop.classList.toggle('show', scrollY > innerHeight * .8); if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
+
+// lên đầu trang
+let progScroll = 0;
+const goTo = y => { progScroll = performance.now(); scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'}); };
+document.querySelectorAll('.gotop').forEach(a => a.addEventListener('click', e => { e.preventDefault(); clearTimeout(idleT); fadeTo(0).then(idle); }));
+
+// khung cũ mờ dần, khung mới hiện dần
+let secs = [];
+function fade() {
+  const vh = innerHeight, top = 61;
+  secs.forEach((el, i) => {
+    if (getComputedStyle(el).position !== 'sticky') { el.style.opacity = ''; return; }
+    const r = el.getBoundingClientRect(), nx = secs[i + 1] || $('finale');
+    const enter = 1 - Math.min(1, Math.max(0, (r.top - top) / (vh * .55)));
+    const nt = nx.getBoundingClientRect().top;
+    const leave = Math.min(1, Math.max(0, (nt - top) / (vh * .6)));
+    el.style.opacity = Math.min(enter, leave).toFixed(3);
+  });
+}
+
+// tự cuộn sang khung tiếp theo sau 3 giây để yên
+let autoOn = true, idleT = 0, stops = [], busy = false;
+const veil = $('veil');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// mờ dần khung hiện tại, chuyển, rồi hiện dần khung mới
+async function fadeTo(y) {
+  if (reduce || busy) { if (!busy) scrollTo(0, y); return; }
+  busy = true;
+  veil.classList.add('on'); await wait(1300);
+  document.documentElement.style.scrollBehavior = 'auto';
+  scrollTo(0, y); upd();
+  document.documentElement.style.scrollBehavior = '';
+  document.querySelectorAll('.rv').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); });
+  await wait(150);
+  veil.classList.remove('on'); await wait(1500);
+  busy = false;
+}
+const autoBtn = $('auto');
+function measure() {
+  const st = [...document.querySelectorAll('.ms,.chap')];
+  st.forEach(e => e.style.position = 'static');
+  stops = ['hero', ...st.map(e => e), 'finale', 'album', 'wish'].map(e => (typeof e === 'string' ? $(e) : e)).map(e => Math.max(0, e.getBoundingClientRect().top + scrollY - (e.id === 'hero' ? 999 : 61)));
+  st.forEach(e => e.style.position = '');
+}
+function step() {
+  if (!autoOn || lb.open || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
+  const nxt = stops.find(y => y > scrollY + 8);
+  if (nxt === undefined) return;
+  clearTimeout(idleT); fadeTo(nxt).then(idle);
+}
+function idle() { clearTimeout(idleT); if (autoOn && !busy) idleT = setTimeout(step, 5000); }
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, idle, {passive: true}));
+autoBtn.onclick = e => { e.stopPropagation(); autoOn = !autoOn; autoBtn.setAttribute('aria-pressed', autoOn); autoBtn.textContent = 'Tự chạy: ' + (autoOn ? 'Bật' : 'Tắt'); idle(); };
+
+// chọn mẫu
+const mauBtns = [...document.querySelectorAll('.mau button')];
+function setMau(m, push) {
+  if (!THEME[m]) m = 'son';
+  document.body.dataset.mau = m; T = THEME[m];
+  mauBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  build();
+  if (push) history.replaceState(null, '', '#mau-' + m);
+}
+mauBtns.forEach(b => b.onclick = () => setMau(b.dataset.m, true));
+setMau((location.hash.match(/^#mau-(\w+)/) || [])[1] || 'son');
+addEventListener('hashchange', () => { const m = (location.hash.match(/^#mau-(\w+)/) || [])[1]; if (m) setMau(m); });
+
+// nhạc
+const audio = $('music'), play = $('play'), playT = $('playT');
+audio.volume = .7;
+const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('aria-pressed', on); playT.textContent = on ? 'Tạm dừng' : 'Phát nhạc'; };
+async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
+play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
+$('start').addEventListener('click', () => { if (audio.paused) startMusic(); });
+const pick = $('pick'), more = $('more');
+$('spList').innerHTML = SPOTIFY.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}<span>↗</span></a>`).join('');
+more.onclick = () => { const o = pick.classList.toggle('open'); more.setAttribute('aria-expanded', o); };
+idle();
+document.addEventListener('click', e => { if (pick.classList.contains('open') && !pick.contains(e.target) && !more.contains(e.target)) { pick.classList.remove('open'); more.setAttribute('aria-expanded', false); } });
+}
+</script>
+</body>
+</html>
