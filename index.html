@@ -24,10 +24,11 @@ button:focus-visible,a:focus-visible,figure:focus-visible{outline:2px solid var(
 
 /* thanh trên */
 header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.mau{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-.mau button{padding:7px 14px;min-height:38px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
-.mau button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
-.mau i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.mau{display:flex;align-items:center;flex:1;flex-wrap:nowrap;white-space:nowrap}
+.mau button{padding:6px 4px;min-height:38px;font-size:15px;font-weight:400;background:none;color:var(--ink);border:0;border-radius:0}
+.mau button:hover{color:#b3262b}
+.mau button[aria-pressed=true]{color:#b3262b;font-weight:700}
+.mau .sep{color:var(--mute);padding:0 8px;opacity:.6}
 header .fam{font-size:14px;color:var(--mute);white-space:nowrap}
 header .fam b{color:var(--acc);font:600 19px var(--serif)}
 header .ctl{display:flex;gap:8px}
@@ -177,16 +178,16 @@ b.nm{font-weight:700;color:var(--ink)}
  header .fam span,.rail .now{display:none}
  .deco svg:not(.ribbon){width:170px;height:auto}
 }
-@media(max-width:600px){.mau span,header .fam{display:none}.mau{flex:1 1 100%}header .ctl{margin-left:auto}
+@media(max-width:600px){header .fam{display:none}.mau{flex:1 1 100%}header .ctl{margin-left:auto}
 }
 </style>
 </head>
 <body data-mau="son">
 <header id="top">
   <div class="mau" role="group" aria-label="Chọn mẫu màu">
-    <button data-m="nga" aria-pressed="false"><i style="background:#e4c27a"></i>Mẫu 1<span> · Ngà và vàng</span></button>
-    <button data-m="hong" aria-pressed="false"><i style="background:#f0b5bf"></i>Mẫu 2<span> · Hồng phấn</span></button>
-    <button data-m="son" aria-pressed="true"><i style="background:#c8323a"></i>Mẫu 3<span> · Đỏ son hỷ</span></button>
+    <button data-m="nga" aria-pressed="false" title="Ngà và vàng">Mẫu 1</button><span class="sep" aria-hidden="true">|</span>
+    <button data-m="hong" aria-pressed="false" title="Hồng phấn">Mẫu 2</button><span class="sep" aria-hidden="true">|</span>
+    <button data-m="son" aria-pressed="true" title="Đỏ son hỷ">Mẫu 3</button>
   </div>
   <div class="fam"><span>Gia đình </span><b id="famN">2</b><span> thành viên</span></div>
   <div class="ctl">
