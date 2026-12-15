@@ -157,6 +157,8 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 .wish h2{font-family:var(--script);font-size:clamp(50px,7vw,84px);font-weight:700;color:var(--acc)}
 .wish p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,24px);max-width:34ch;margin:18px auto 10px}
 .wish .from{color:var(--acc);font-weight:500}
+.replay{margin-top:28px;font:500 15px var(--sans);color:var(--acc);background:var(--mat);border:1px solid var(--acc);border-radius:999px;padding:10px 24px;cursor:pointer;transition:background .25s,color .25s}
+.replay:hover,.replay:focus-visible{background:var(--acc);color:var(--on,#fff)}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
 footer a{color:var(--acc)}
 
@@ -356,6 +358,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
     <div class="orn c"><i></i></div>
     <p>Các con cháu kính chúc Bố&nbsp;Mẹ luôn mạnh khỏe, hạnh phúc và mãi là chỗ dựa yêu thương của cả gia đình.</p>
     <div class="from">Các con và các cháu.</div>
+    <button type="button" class="replay" id="replay">↻ Xem lại từ đầu</button>
   </div>
 </section>
 <footer><a href="#hero" class="gotop">Lên đầu trang</a></footer>
@@ -1024,6 +1027,11 @@ const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('a
 audio.addEventListener('play', () => setUI(true)); audio.addEventListener('pause', () => setUI(false));
 async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
 play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
+$('replay').addEventListener('click', e => {
+  e.stopPropagation(); audio.currentTime = 0; userStopped = false; startMusic();
+  autoOn = true; autoBtn.setAttribute('aria-pressed', true); autoBtn.textContent = 'Tự chạy: Bật';
+  clearTimeout(idleT); go(0).then(idle);
+});
 $('start').addEventListener('click', e => { e.preventDefault(); if (audio.paused) startMusic(); go(deck.findIndex(sl => sl.id === 'c1')).then(idle); });
 // tự phát nhạc khi mở trang; nếu trình duyệt chặn thì phát ngay lần chạm/bấm đầu tiên
 let userStopped = false;
