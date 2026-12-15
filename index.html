@@ -216,6 +216,55 @@ body.galopen{overflow:hidden}
 }
 @media(max-width:600px){.gal .grid{columns:2;column-gap:8px}.gal .grid button{margin-bottom:8px;padding:4px}.gal .grid small{font-size:11px}.gal .gh{gap:8px}.gal h2{flex:1 1 100%}.gal #galClose{padding:7px 12px;font-size:13px;min-height:36px}header{flex-wrap:nowrap;gap:5px;padding:10px 8px}header .fam{display:none}.mau{flex:0 1 auto}.mau button{font-size:13px;padding:6px 0}.mau .sep{padding:0 4px}header .ctl{margin-left:auto;gap:5px}header .ctl button{padding:7px 9px;font-size:12px;min-height:36px}#playT{display:none}#play{min-width:42px;justify-content:center}#play:not(.playing) .bars{display:none}#play:not(.playing)::before{content:"♪";font-size:17px;line-height:1}
 }
+
+/* ===== dạng trình chiếu: mỗi khung một trang, chuyển trang theo mẫu ===== */
+body.deck{overflow:hidden;height:100svh;overscroll-behavior:none}
+body.deck .slide{box-sizing:border-box;position:fixed!important;top:61px!important;left:0;right:0;bottom:0;margin:0!important;min-height:0!important;max-width:none!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;z-index:1;background:var(--bg);opacity:1;transform:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.deck .slide.cur{visibility:visible;z-index:3}
+body.deck .slide.leaving{visibility:visible;z-index:2}
+body.deck #tl{padding:0}
+body.deck .ms.slide,body.deck .chap.slide,body.deck .finale.slide,body.deck .wish.slide,body.deck .album.slide{padding:clamp(20px,4vh,48px) max(clamp(20px,4vw,40px),calc((100vw - 1180px)/2)) clamp(20px,4vh,40px) max(clamp(56px,7vw,110px),calc((100vw - 1180px)/2))}
+body.deck .ms.slide{display:grid;align-content:center}
+body.deck .chap.slide,body.deck .finale.slide,body.deck .album.slide{display:flex;flex-direction:column;justify-content:center}
+body.deck .wish.slide{display:flex}
+body.deck .hero .wrap{box-sizing:border-box;min-height:calc(100svh - 61px);padding-block:clamp(20px,4vh,50px)}
+body.deck .album h2{margin-top:0}body.deck .album .sub{margin-bottom:16px}
+body.deck .stage{height:max(300px,calc(100svh - 61px - 200px))}
+body.deck footer{position:absolute;left:0;right:0;bottom:12px;padding:0 16px;z-index:3}
+/* Mẫu 3: ẩn rồi hiện */
+@keyframes dkIn{from{opacity:0}to{opacity:1}}
+@keyframes dkOut{from{opacity:1}to{opacity:0}}
+body.deck[data-mau=son] .slide.leaving{animation:dkOut .9s ease both}
+body.deck[data-mau=son] .slide.cur.anim{animation:dkIn 1.3s ease .45s both}
+/* Mẫu 1: kéo lên / kéo xuống */
+@keyframes dkUpIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dkUpOut{from{transform:none;opacity:1}to{transform:translateY(-35%);opacity:.2}}
+@keyframes dkDownIn{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes dkDownOut{from{transform:none;opacity:1}to{transform:translateY(35%);opacity:.2}}
+body.deck[data-mau=nga] .slide.cur.anim.fwd{animation:dkUpIn 1s cubic-bezier(.65,0,.35,1) both;box-shadow:0 -20px 50px #3a201022}
+body.deck[data-mau=nga] .slide.leaving.fwd{animation:dkUpOut 1s cubic-bezier(.65,0,.35,1) both}
+body.deck[data-mau=nga] .slide.cur.anim.back{animation:dkDownIn 1s cubic-bezier(.65,0,.35,1) both;box-shadow:0 20px 50px #3a201022}
+body.deck[data-mau=nga] .slide.leaving.back{animation:dkDownOut 1s cubic-bezier(.65,0,.35,1) both}
+/* Mẫu 2: lật trang sách */
+@keyframes dkFlipOut{from{transform:perspective(2400px) rotateY(0);filter:brightness(1)}to{transform:perspective(2400px) rotateY(-100deg);filter:brightness(.75)}}
+@keyframes dkFlipIn{from{transform:perspective(2400px) rotateY(-100deg);filter:brightness(.75)}to{transform:perspective(2400px) rotateY(0);filter:brightness(1)}}
+@keyframes dkUnder{from{filter:brightness(.82)}to{filter:brightness(1)}}
+body.deck[data-mau=hong] .slide{transform-origin:left center}
+body.deck[data-mau=hong] .slide.leaving.fwd{z-index:4;animation:dkFlipOut 1.25s cubic-bezier(.45,.05,.3,1) both;box-shadow:20px 0 60px #3a20102e}
+body.deck[data-mau=hong] .slide.cur.anim.fwd{animation:dkUnder 1.25s ease both}
+body.deck[data-mau=hong] .slide.cur.anim.back{z-index:4;animation:dkFlipIn 1.25s cubic-bezier(.45,.05,.3,1) both;box-shadow:20px 0 60px #3a20102e}
+@media(max-width:820px){
+ body.deck .ms.slide,body.deck .chap.slide,body.deck .finale.slide,body.deck .album.slide{padding:14px 14px 14px 40px}
+ body.deck .ms.slide{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.deck .ms .frame{aspect-ratio:4/3;width:min(100%,calc(40svh * 4 / 3));max-height:40svh;margin:0 auto;padding:8px}
+ body.deck .ms .year{font-size:46px}body.deck .ms h3{font-size:23px;margin-bottom:6px}body.deck .ms p{margin-bottom:10px;font-size:15px}
+ body.deck .hero .wrap{min-height:0;padding:14px 16px 20px;gap:14px}
+ body.deck .hero .frame{max-height:36svh;width:min(100%,calc(36svh * 4 / 3));margin:0 auto}
+ body.deck .hero h1{font-size:44px;margin-bottom:10px}
+ body.deck .stage{height:calc(100svh - 61px - 170px)}
+ body.deck .album .sub{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){body.deck .slide{animation:none!important}}
 </style>
 </head>
 <body data-mau="son">
@@ -554,8 +603,7 @@ function build() {
   decorate();
   marks = [...document.querySelectorAll('[data-year]')];
   secs = [...document.querySelectorAll('#tl > .chap, #tl > .ms')];
-  upd();
-  setTimeout(() => { measure(); fade(); }, 50);
+  setupDeck();
 }
 
 // hiện dần khi cuộn
@@ -647,23 +695,24 @@ const dots = [...track.querySelectorAll('.dot')];
 let marks = [], ticking = false;
 function upd() {
   ticking = false;
-  fade();
-  const mid = innerHeight * .55;
+  const sl = deck[cs]; if (!sl) return;
   let act = null;
-  for (const m of marks) if (m.getBoundingClientRect().top < mid) act = m;
-  rail.classList.toggle('on', !!act && $('album').getBoundingClientRect().top > mid);
+  for (let i = 0; i <= cs; i++) if (deck[i].dataset.year) act = deck[i];
+  const onTl = cs > 0 && !['album', 'wish'].includes(sl.id);
+  rail.classList.toggle('on', !!act && onTl);
   const y = act ? +act.dataset.year : Y0;
   fill.style.height = pos(y) + '%'; now.style.top = pos(y) + '%'; now.textContent = act ? y : '';
   dots.forEach(d => d.classList.toggle('on', +d.dataset.y <= y));
   famN.textContent = act ? act.dataset.fam : 2;
+  totop.classList.toggle('show', cs > 0);
 }
 const totop = $('totop');
-addEventListener('scroll', () => { totop.classList.toggle('show', scrollY > innerHeight * .8); if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive: true});
+
 
 // lên đầu trang
 let progScroll = 0;
 const goTo = y => { progScroll = performance.now(); scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'}); };
-document.querySelectorAll('.gotop').forEach(a => a.addEventListener('click', e => { e.preventDefault(); clearTimeout(idleT); fadeTo(0).then(idle); }));
+document.querySelectorAll('.gotop').forEach(a => a.addEventListener('click', e => { e.preventDefault(); clearTimeout(idleT); go(0).then(idle); }));
 
 // khung cũ mờ dần, khung mới hiện dần
 let secs = [];
@@ -680,46 +729,79 @@ function fade() {
 }
 
 // tự cuộn sang khung tiếp theo sau 3 giây để yên
-let autoOn = true, idleT = 0, stops = [], busy = false;
-const veil = $('veil');
+let autoOn = true, idleT = 0, busy = false;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-// mờ dần khung hiện tại, chuyển, rồi hiện dần khung mới
-async function fadeTo(y) {
-  if (reduce || busy) { if (!busy) scrollTo(0, y); return; }
-  busy = true;
-  veil.classList.add('on'); await wait(1300);
-  document.documentElement.style.scrollBehavior = 'auto';
-  scrollTo(0, y); upd();
-  document.documentElement.style.scrollBehavior = '';
-  document.querySelectorAll('.rv').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); });
-  await wait(150);
-  veil.classList.remove('on'); await wait(1500);
-  busy = false;
-}
 const autoBtn = $('auto');
-let stopKeys = [];
-function measure() {
-  const st = [...document.querySelectorAll('.ms,.chap')];
-  st.forEach(e => e.style.position = 'static');
-  const maxY = document.documentElement.scrollHeight - innerHeight;
-  const list = ['hero', ...st, 'finale', 'album', 'wish'].map(e => (typeof e === 'string' ? $(e) : e)).map(e => ({
-    y: Math.round(Math.min(maxY, Math.max(0, e.getBoundingClientRect().top + scrollY - (e.id === 'hero' ? 999 : 61)))),
-    k: e.dataset.k || (e.id === 'wish' ? 'end' : e.id)
-  }));
-  st.forEach(e => e.style.position = '');
-  const seen = new Map(); list.forEach(o => { if (!seen.has(o.y)) seen.set(o.y, o.k); });
-  stops = [...seen.keys()].sort((a, b) => a - b); stopKeys = stops.map(y => seen.get(y));
+function measure() {}
+function fade() {}
+// ---- trình chiếu: mỗi khung một trang ----
+let deck = [], cs = 0, lastNav = 0;
+function setupDeck() {
+  document.body.classList.add('deck');
+  const ft = document.querySelector('footer'); if (ft && ft.parentNode !== $('wish')) $('wish').appendChild(ft);
+  deck = [$('hero'), ...$('tl').children, $('finale'), $('album'), $('wish')];
+  deck.forEach(sl => { sl.classList.add('slide'); sl.classList.remove('cur', 'leaving', 'anim', 'fwd', 'back'); });
+  cs = Math.min(cs, deck.length - 1);
+  deck[cs].classList.add('cur'); reveal(deck[cs], 0); upd();
 }
+function reveal(sl, delay) {
+  const els = [...(sl.matches('.rv') ? [sl] : []), ...sl.querySelectorAll('.rv')];
+  els.forEach(e => e.classList.remove('in')); void sl.offsetWidth;
+  setTimeout(() => requestAnimationFrame(() => els.forEach(e => e.classList.add('in'))), delay);
+}
+const keyOf = sl => sl.dataset.k || (sl.id === 'wish' ? 'end' : sl.id);
+function go(i) {
+  i = Math.max(0, Math.min(deck.length - 1, i));
+  if (i === cs || busy) return Promise.resolve();
+  busy = true; lastNav = performance.now();
+  const dir = i > cs ? 'fwd' : 'back', from = deck[cs], to = deck[i], m = document.body.dataset.mau;
+  deck.forEach(sl => sl.classList.remove('leaving', 'anim', 'fwd', 'back'));
+  from.classList.remove('cur'); from.classList.add('leaving', dir);
+  to.scrollTop = 0; to.classList.add('cur', 'anim', dir);
+  cs = i; upd();
+  const dur = reduce ? 0 : m === 'son' ? 1750 : m === 'hong' ? 1250 : 1000;
+  reveal(to, reduce ? 0 : m === 'son' ? 500 : m === 'hong' ? 350 : 450);
+  return wait(dur + 50).then(() => { from.classList.remove('leaving', 'fwd', 'back'); to.classList.remove('anim', 'fwd', 'back'); busy = false; });
+}
+const blocked = () => lb.open || gal.classList.contains('open') || !!document.getElementById('gate')?.matches('.show:not(.out)');
+const atEdge = (sl, d) => d > 0 ? sl.scrollTop + sl.clientHeight >= sl.scrollHeight - 2 : sl.scrollTop <= 2;
+let wAcc = 0, wT = 0;
+addEventListener('wheel', e => {
+  if (blocked()) return;
+  const sl = deck[cs], d = Math.sign(e.deltaY);
+  if (!d || !atEdge(sl, d)) return;
+  e.preventDefault();
+  if (busy || performance.now() - lastNav < 1100) { wAcc = 0; return; }
+  clearTimeout(wT); wT = setTimeout(() => wAcc = 0, 220);
+  wAcc += e.deltaY;
+  if (Math.abs(wAcc) > 35) { wAcc = 0; go(cs + d).then(idle); }
+}, {passive: false});
+let tY = null, tEdgeDn = false, tEdgeUp = false;
+addEventListener('touchstart', e => { if (blocked()) return; const sl = deck[cs]; tY = e.touches[0].clientY; tEdgeDn = atEdge(sl, 1); tEdgeUp = atEdge(sl, -1); }, {passive: true});
+addEventListener('touchmove', e => { if (tY === null || blocked()) return; const dy = tY - e.touches[0].clientY; if ((dy > 0 && tEdgeDn) || (dy < 0 && tEdgeUp)) e.preventDefault(); }, {passive: false});
+addEventListener('touchend', e => {
+  if (tY === null || blocked()) { tY = null; return; }
+  const dy = tY - e.changedTouches[0].clientY; tY = null;
+  if (Math.abs(dy) < 50) return;
+  if (dy > 0 && tEdgeDn) go(cs + 1).then(idle); else if (dy < 0 && tEdgeUp) go(cs - 1).then(idle);
+}, {passive: true});
+addEventListener('keydown', e => {
+  if (blocked() || e.target.closest('input,textarea,select,button,[role=button]')) return;
+  const k = e.key;
+  if (['ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(cs + 1).then(idle); }
+  else if (['ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(cs - 1).then(idle); }
+  else if (k === 'Home') { e.preventDefault(); go(0).then(idle); }
+  else if (k === 'End') { e.preventDefault(); go(deck.length - 1).then(idle); }
+});
 function holdMs() {
-  let i = 0; stops.forEach((y, j) => { if (y <= scrollY + 8) i = j; });
-  const v = HOLD[stopKeys[i]];
-  return (v > 0 ? v : 5) * 1000;
+  const sl = deck[cs], v = HOLD[keyOf(sl)];
+  const extra = sl.classList.contains('ms') ? 2600 : sl.classList.contains('chap') ? 1600 : 0;
+  return (v > 0 ? v : 5) * 1000 + extra;
 }
 function step() {
-  if (!autoOn || lb.open || gal.classList.contains('open') || document.getElementById('gate')?.matches('.show:not(.out)') || (stage.matches(':hover') && stage.getBoundingClientRect().top < innerHeight * .5)) return idle();
-  const nxt = stops.find(y => y > scrollY + 8);
-  if (nxt === undefined) return;
-  clearTimeout(idleT); fadeTo(nxt).then(idle);
+  if (!autoOn || blocked() || (deck[cs] && deck[cs].id === 'album' && stage.matches(':hover'))) return idle();
+  if (cs >= deck.length - 1) return;
+  clearTimeout(idleT); go(cs + 1).then(idle);
 }
 function idle() { clearTimeout(idleT); if (autoOn && !busy) idleT = setTimeout(step, holdMs()); }
 ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, idle, {passive: true}));
@@ -762,7 +844,7 @@ const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('a
 audio.addEventListener('play', () => setUI(true)); audio.addEventListener('pause', () => setUI(false));
 async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
 play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
-$('start').addEventListener('click', () => { if (audio.paused) startMusic(); });
+$('start').addEventListener('click', e => { e.preventDefault(); if (audio.paused) startMusic(); go(deck.findIndex(sl => sl.id === 'c1')).then(idle); });
 // tự phát nhạc khi mở trang; nếu trình duyệt chặn thì phát ngay lần chạm/bấm đầu tiên
 let userStopped = false;
 play.addEventListener('click', () => { userStopped = audio.paused; });
