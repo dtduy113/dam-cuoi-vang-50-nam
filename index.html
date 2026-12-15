@@ -184,7 +184,7 @@ b.nm{font-weight:700;color:var(--ink)}
  header .fam span,.rail .now{display:none}
  .deco svg:not(.ribbon){width:170px;height:auto}
 }
-@media(max-width:600px){header .fam{display:none}.mau{flex:1 1 100%}header .ctl{margin-left:auto}
+@media(max-width:600px){header{flex-wrap:nowrap;gap:6px;padding:10px 10px}header .fam{display:none}.mau{flex:0 1 auto}.mau button{font-size:14px;padding:6px 1px}.mau .sep{padding:0 5px}header .ctl{margin-left:auto;gap:6px}header .ctl button{padding:7px 10px;font-size:12.5px;min-height:38px}#playT{display:none}#play{min-width:42px;justify-content:center}#play:not(.playing) .bars{display:none}#play:not(.playing)::before{content:"♪";font-size:17px;line-height:1}
 }
 </style>
 </head>
@@ -197,7 +197,7 @@ b.nm{font-weight:700;color:var(--ink)}
   </div>
   <div class="fam"><span>Gia đình </span><b id="famN">2</b><span> thành viên</span></div>
   <div class="ctl">
-    <button id="play" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playT">Phát nhạc</span></button>
+    <button id="play" aria-pressed="false" aria-label="Nhạc nền"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playT">Phát nhạc</span></button>
     <button class="ghost" id="auto" aria-pressed="true" title="Tự chuyển sang khung tiếp theo sau 5 giây để yên">Tự chạy: Bật</button>
   </div>
 </header>
