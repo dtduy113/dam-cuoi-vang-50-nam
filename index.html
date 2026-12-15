@@ -49,6 +49,7 @@ header .ctl button{padding:8px 16px;min-height:40px}
 .deco{position:absolute;pointer-events:none;z-index:0}
 .sway{animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes sway{to{transform:rotate(2.5deg) translateY(-4px)}}
+#finale .orn{position:relative}
 .ribbon{position:absolute;left:-5%;top:0;height:100%;width:110%;pointer-events:none;z-index:0}
 .ribbon path{animation:flow 12s ease-in-out infinite alternate}
 @keyframes flow{to{transform:translateY(10px)}}
@@ -659,7 +660,7 @@ function decorate() {
   add('#hero', `<div class="sway">${bouquet(300, 260)}</div>`, 'left:-90px;top:-80px;z-index:1');
   add('#hero', `<div class="sway" style="animation-delay:-4s">${bouquet(300, 260, true)}</div>`, 'right:-70px;bottom:-70px;z-index:1;transform:rotate(180deg)');
   add('#hero', rings().replace('class="cake"', 'class="cake heroart"'), 'inset:0;z-index:1');
-  add('#finale', `<div style="position:relative;height:160px">${ribbon(1400, 160, 2)}</div>`, 'left:0;right:0;top:38%');
+  add('#finale .orn', `<div style="position:relative;height:160px">${ribbon(1400, 160, 2)}</div>`, 'left:calc(50% - 50vw);width:100vw;top:50%;transform:translateY(-50%);z-index:-1;opacity:.2');
   add('#finale', `<div class="sway">${bouquet(280, 240)}</div>`, 'left:-30px;bottom:-30px;transform:rotate(-90deg)');
   add('#finale', `<div class="sway">${bouquet(280, 240, true)}</div>`, 'right:-30px;top:-20px;transform:rotate(90deg)');
   add('#wish', `<div class="sway">${bouquet(280, 240)}</div>`, 'left:-40px;top:-20px');
