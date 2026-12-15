@@ -57,13 +57,14 @@ header .ctl button{padding:8px 16px;min-height:40px}
  body.deck .tree.on{opacity:1;visibility:visible}
  body.deck .ms.slide,body.deck .chap.slide,body.deck .finale.slide{padding-top:170px}
 }
-.tree .g{padding:12px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center}
-.tree .gt{font:italic 400 13px var(--serif);color:var(--mute);letter-spacing:.02em}
-.tree .nm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font:500 16px/1.4 var(--serif);color:var(--ink,#3a2418)}
-.tree .nm span{transition:opacity .9s ease,color .9s ease}
+.tree .g{padding:10px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+.tree .gt{font:italic 400 13px/20px var(--serif);color:var(--mute);letter-spacing:.02em}
+.tree .nm{display:grid;grid-auto-rows:26px;align-items:center;justify-items:start;column-gap:28px;font:500 16px/26px var(--serif);color:var(--ink)}
+.tree .g3 .nm{grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(3,26px)}
+.tree .nm span{transition:opacity .9s ease,color .9s ease;white-space:nowrap}
 .tree .nm span.off{opacity:.2}
 .tree .nm span.new{color:var(--acc);font-weight:700}
-.tree .pair{white-space:nowrap}
+.tree .g2 .nm{grid-template-columns:auto auto auto;column-gap:10px}.tree .pair{display:contents}.tree .pair i{font-style:normal;color:var(--mute)}
 
 .ribbon{position:absolute;left:-5%;top:0;height:100%;width:110%;pointer-events:none;z-index:0}
 .ribbon path{animation:flow 12s ease-in-out infinite alternate}
@@ -292,9 +293,9 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 </head>
 <body data-mau="son">
 <div class="tree" id="tree" aria-label="Các thành viên gia đình">
- <div class="g"><div class="gt">Bố Mẹ</div><div class="nm"><span data-n="1">Đào Ngọc Nha</span><span class="amp">&amp;</span><span data-n="2">Lê Thị Hương</span></div></div>
- <div class="g"><div class="gt">Các con</div><div class="nm"><span class="pair"><span data-n="3">Đào Ngọc Trung</span> – <span data-n="6">Hoàng Thu Phương</span></span><span class="pair"><span data-n="4">Đào Lê Lan</span> – <span data-n="12">Đoàn Quang Tú</span></span><span class="pair"><span data-n="5">Đào Tư Duy</span> – <span data-n="8">Trần Thanh Hương</span></span></div></div>
- <div class="g"><div class="gt">Các cháu</div><div class="nm"><span data-n="7">Đào Ngọc Đức</span><span data-n="9">Đào Ngọc Bảo Linh</span><span data-n="10">Đào Ngọc Bảo Anh</span><span data-n="11">Đào Tuấn Minh</span><span data-n="13">Đoàn Linh Đan</span></div></div>
+ <div class="g"><div class="gt">Bố Mẹ</div><div class="nm"><span data-n="1">Đào Ngọc Nha</span><span data-n="2">Lê Thị Hương</span></div></div>
+ <div class="g g2"><div class="gt">Các con</div><div class="nm"><span class="pair"><span data-n="3">Đào Ngọc Trung</span><i>–</i><span data-n="6">Hoàng Thu Phương</span></span><span class="pair"><span data-n="4">Đào Lê Lan</span><i>–</i><span data-n="12">Đoàn Quang Tú</span></span><span class="pair"><span data-n="5">Đào Tư Duy</span><i>–</i><span data-n="8">Trần Thanh Hương</span></span></div></div>
+ <div class="g g3"><div class="gt">Các cháu</div><div class="nm"><span data-n="7">Đào Ngọc Đức</span><span data-n="9">Đào Ngọc Bảo Linh</span><span data-n="10">Đào Ngọc Bảo Anh</span><span data-n="11">Đào Tuấn Minh</span><span data-n="13">Đoàn Linh Đan</span></div></div>
 </div>
 <header id="top">
   <div class="mau" role="group" aria-label="Chọn mẫu màu">
