@@ -132,7 +132,7 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 
 .wish{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,13vh,130px) 16px clamp(70px,11vh,110px);min-height:calc(100svh - 61px);display:flex;align-items:center;justify-content:center}
 .wish>.msg{position:relative;z-index:2}
-.wish>.stage.wbg{position:absolute;inset:0;height:auto!important;z-index:0;border:0;outline:0;background:none;box-shadow:none;pointer-events:none;opacity:0;transition:opacity 2.5s ease}
+.wish>.stage.wbg{position:absolute;inset:0;height:auto!important;z-index:0;border:0;outline:0;background:none;box-shadow:none;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 .wish>.stage.wbg.on{opacity:.15}
 .wish>.msg{transition:background 2.5s ease;border-radius:50%}
 .wish:has(>.stage.wbg.on)>.msg{background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 85%,transparent) 55%,transparent)}
@@ -169,10 +169,11 @@ b.nm{font-weight:700;color:var(--ink)}
 .frame img{transform-origin:50% 40%}
 
 .ms.rv{opacity:1;transform:none}
-.ms.rv:not(.in) > .frame{transform:scale(1.15);opacity:0}
-.ms.rv.in > .frame{animation:zin 2.2s cubic-bezier(.22,.8,.3,1) both}
-body.deck .hero.cur .frame{animation:zin 2.2s cubic-bezier(.22,.8,.3,1) .2s both}
-@keyframes zin{0%{opacity:0;transform:scale(1.15)}100%{opacity:1;transform:none}}
+.ms.rv:not(.in) > .frame{opacity:0}
+.ms.rv.in > .frame{animation:fin 2s ease both}.ms.rv.in > .frame img{animation:zin 2.4s cubic-bezier(.22,.8,.3,1) both}
+body.deck .hero.cur .frame{animation:fin 2s ease .2s both}body.deck .hero.cur .frame img{animation:zin 2.4s cubic-bezier(.22,.8,.3,1) .2s both}
+@keyframes zin{0%{transform:scale(1.18)}100%{transform:none}}@keyframes fin{0%{opacity:0}100%{opacity:1}}
+.frame{overflow:hidden}
 
 .ms.rv > div:last-of-type > *{transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
 .ms.rv:not(.in) > div:last-of-type > *{opacity:0;transform:translateY(10px)}
@@ -910,7 +911,7 @@ function go(i) {
   const done = m === 'hong' && !reduce ? (dir === 'fwd' ? pageCurl(from, 0, 1, dur) : pageCurl(to, 1, 0, dur)) : wait(dur + 50);
   clearTimeout(wishT);
   return done.then(() => {
-    if (to.id === 'wish') wishT = setTimeout(bgOn, 5000); else bgOff(); from.classList.remove('leaving', 'fwd', 'back'); to.classList.remove('anim', 'fwd', 'back'); busy = false; });
+    if (to.id === 'wish') bgOn(); else bgOff(); from.classList.remove('leaving', 'fwd', 'back'); to.classList.remove('anim', 'fwd', 'back'); busy = false; });
 }
 const blocked = () => lb.open || gal.classList.contains('open') || !!document.getElementById('gate')?.matches('.show:not(.out)');
 const atEdge = (sl, d) => d > 0 ? sl.scrollTop + sl.clientHeight >= sl.scrollHeight - 2 : sl.scrollTop <= 2;
