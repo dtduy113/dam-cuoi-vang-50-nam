@@ -731,7 +731,7 @@ function build() {
     for (const m of MS.filter(m => m[0] === c.id)) {
       const [, d, y, t, p, f, img, kind, chip] = m;
       html += `<article class="ms rv${k % 2 ? ' alt' : ''}${kind ? ' ' + kind : ''}" data-k="m${k + 1}" data-year="${y}" data-fam="${f}">${kind ? ART[kind](k) : ''}<div class="frame"><img loading="lazy" alt="${esc(t)}" src="${img ? esc(img) : ph('Ảnh ' + y, 4 / 3, k)}"></div><div><div class="year">${y}</div><div class="date">${esc(d || 'Năm ' + y)}</div><h3>${nb(t)}</h3><p>${nb(p)}</p>${chip ? `<span class="chip">${esc(chip)}</span>` : ''}</div></article>`;
-      if (k === 0) html += `<section class="bmal rv" id="bmal"><h2>Album của Bố Mẹ</h2><div class="sub">${BMAL.length} khoảnh khắc của hai người</div>${[0, 1].map(r => { const half = BMAL.map((a, i) => [a, i]).filter((_, i) => i % 2 === r); const b = half.map(([a, i]) => `<button data-i="${i}" aria-label="Ảnh Bố Mẹ ${i + 1}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" alt="" width="${Math.round(240 * a[2])}" height="240"></button>`).join(''); return `<div class="row${r ? ' r2' : ''}"><div class="trk">${b}${b}</div></div>`; }).join('')}</section>`;
+      if (k === 0) html += `<section class="bmal rv" id="bmal"><h2>50 năm cùng nhau</h2><div class="sub">${BMAL.length} khoảnh khắc của hai người</div>${[0, 1].map(r => { const half = BMAL.map((a, i) => [a, i]).filter((_, i) => i % 2 === r); const b = half.map(([a, i]) => `<button data-i="${i}" aria-label="Ảnh Bố Mẹ ${i + 1}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" alt="" width="${Math.round(240 * a[2])}" height="240"></button>`).join(''); return `<div class="row${r ? ' r2' : ''}"><div class="trk">${b}${b}</div></div>`; }).join('')}</section>`;
       k++;
     }
   }
