@@ -135,6 +135,19 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 .stats span{display:block;font:400 15px var(--sans);color:var(--mute);margin-top:8px}
 
 /* album trôi */
+.bmal{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,18px);padding:clamp(40px,8vh,80px) 0;overflow:hidden}
+.bmal h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;margin:0}
+.bmal .sub{color:var(--mute);margin:0 0 clamp(6px,1.5vh,14px)}
+.bmal .row{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.bmal .trk{display:flex;gap:14px;width:max-content;animation:bmScroll 80s linear infinite}
+.bmal .row.r2 .trk{animation-direction:reverse;animation-duration:95s}
+.bmal .row:hover .trk{animation-play-state:paused}
+.bmal .trk button{flex:none;height:clamp(120px,24vh,250px);padding:6px;background:#fff;border:0;border-radius:4px;box-shadow:0 6px 18px rgba(60,30,20,.16);cursor:zoom-in;transition:transform .4s}
+.bmal .trk button:hover{transform:scale(1.04)}
+.bmal .trk img{height:100%;width:auto;display:block;border-radius:2px}
+@keyframes bmScroll{to{transform:translateX(-50%)}}
+body.deck .bmal.slide{padding-top:170px}
+@media(max-width:820px),(max-height:679px){body.deck .bmal.slide{padding-top:70px}.bmal .trk button{height:clamp(110px,22vh,200px)}}
 .album{max-width:1300px;margin:0 auto;padding:clamp(60px,10vh,110px) clamp(16px,4vw,40px) 20px}
 .album h2{text-align:center;font-size:clamp(36px,5vw,58px);font-weight:700}
 .album .sub{text-align:center;color:var(--mute);margin:6px 0 30px}
@@ -352,7 +365,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 
 <section class="album" id="album">
   <h2>Album <span class="t-acc">gia đình</span></h2>
-  <div class="sub">188 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
+  <div class="sub">191 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
   <div class="stage" id="stage"></div>
 </section>
 
@@ -394,6 +407,7 @@ const MS = [
  ["c5", "01/05/2025", 2025, "Lan lập gia đình", "Đào Lê Lan ❤️ Đoàn Quang Tú, về chung một nhà.", 12, "photos/a116.jpg", "wed", "Gia đình 12 thành viên"],
  ["c5", "29/07/2025", 2025, "Cả nhà chào Linh Đan!", "Bé Đoàn Linh Đan chào đời, cháu ngoại đầu tiên của ông bà.", 13, "photos/a092.jpg", "born", "Gia đình 13 thành viên"]
 ];
+const BMAL = [["a177.jpg", "", 0.752], ["a178.jpg", "", 1.481], ["a125.jpg", "", 1.333], ["a126.jpg", "", 0.75], ["a127.jpg", "", 0.75], ["a129.jpg", "", 1.333], ["a128.jpg", "", 0.75], ["a152.jpg", "", 1.333], ["a157.jpg", "", 0.75], ["a013.jpg", "", 1.333], ["a003.jpg", "", 0.75], ["a073.jpg", "", 0.75], ["a080.jpg", "", 0.75], ["a006.jpg", "", 1.775], ["a055.jpg", "", 1.333], ["a020.jpg", "", 0.562], ["a001.jpg", "", 1.333], ["a002.jpg", "", 1.333], ["a005.jpg", "", 0.75], ["a004.jpg", "", 0.75]];
 const ALBUM = [
  ["c001.jpg", "Giấy đăng ký kết hôn của bố mẹ, 1976", 0.767],
  ["b001.jpg", "", 0.667],
@@ -581,6 +595,9 @@ const ALBUM = [
  ["a173.jpg", "Tháng 3/2019", 1.333],
  ["a174.jpg", "Tháng 7/2026", 0.75],
  ["a175.jpg", "Tháng 8/2016", 0.75],
+ ["a177.jpg", "", 0.752],
+ ["a179.jpg", "", 0.752],
+ ["a180.jpg", "", 0.75],
  ["a176.jpg", "Tháng 12/2016", 0.75],
 ["d001.jpg", "Ảnh cưới Duy và Hương", 1.5]
 ];
@@ -714,6 +731,7 @@ function build() {
     for (const m of MS.filter(m => m[0] === c.id)) {
       const [, d, y, t, p, f, img, kind, chip] = m;
       html += `<article class="ms rv${k % 2 ? ' alt' : ''}${kind ? ' ' + kind : ''}" data-k="m${k + 1}" data-year="${y}" data-fam="${f}">${kind ? ART[kind](k) : ''}<div class="frame"><img loading="lazy" alt="${esc(t)}" src="${img ? esc(img) : ph('Ảnh ' + y, 4 / 3, k)}"></div><div><div class="year">${y}</div><div class="date">${esc(d || 'Năm ' + y)}</div><h3>${nb(t)}</h3><p>${nb(p)}</p>${chip ? `<span class="chip">${esc(chip)}</span>` : ''}</div></article>`;
+      if (k === 0) html += `<section class="bmal rv" id="bmal"><h2>Album của Bố Mẹ</h2><div class="sub">${BMAL.length} khoảnh khắc của hai người</div>${[0, 1].map(r => { const half = BMAL.map((a, i) => [a, i]).filter((_, i) => i % 2 === r); const b = half.map(([a, i]) => `<button data-i="${i}" aria-label="Ảnh Bố Mẹ ${i + 1}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" alt="" width="${Math.round(240 * a[2])}" height="240"></button>`).join(''); return `<div class="row${r ? ' r2' : ''}"><div class="trk">${b}${b}</div></div>`; }).join('')}</section>`;
       k++;
     }
   }
@@ -795,9 +813,9 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 
 // phóng to ảnh
 const lb = $('lb'), lbImg = $('lbImg'), lbCap = $('lbCap');
-let cur = 0;
-const show = i => { cur = (i + ALBUM.length) % ALBUM.length; const a = ALBUM[cur]; lbImg.src = 'photos/' + a[0]; lbImg.alt = a[1] || 'Ảnh gia đình'; lbCap.textContent = `Ảnh ${cur + 1} / ${ALBUM.length}` + (a[1] ? ' · ' + a[1] : ''); };
-const openLb = i => { paused = true; show(i); try { lb.showModal(); } catch (e) { lb.setAttribute('open', ''); } };
+let cur = 0, LBL = ALBUM;
+const show = i => { cur = (i + LBL.length) % LBL.length; const a = LBL[cur]; lbImg.src = 'photos/' + a[0]; lbImg.alt = a[1] || 'Ảnh gia đình'; lbCap.textContent = `Ảnh ${cur + 1} / ${LBL.length}` + (a[1] ? ' · ' + a[1] : ''); };
+const openLb = (i, list) => { LBL = list || ALBUM; paused = true; show(i); try { lb.showModal(); } catch (e) { lb.setAttribute('open', ''); } };
 stage.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openLb(+f.dataset.i); });
 stage.addEventListener('keydown', e => { const f = e.target.closest('figure'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(+f.dataset.i); } });
 $('lbPrev').onclick = () => show(cur - 1);
@@ -930,6 +948,7 @@ function reveal(sl, delay) {
   sl.classList.add('rs'); els.forEach(e => e.classList.remove('in')); void sl.offsetWidth; sl.classList.remove('rs');
   setTimeout(() => requestAnimationFrame(() => els.forEach(e => e.classList.add('in'))), delay);
 }
+HOLD.bmal ??= 14;
 const keyOf = sl => sl.dataset.k || (sl.id === 'wish' ? 'end' : sl.id);
 let wishT = 0, stageHome = null;
 function bgOn() {
@@ -1018,6 +1037,7 @@ setMau((location.hash.match(/^#mau-(\w+)/) || [])[1] || 'son');
 const gal = $('gal'), galBtn = $('galBtn');
 $('galCnt').textContent = ALBUM.length + ' ảnh';
 $('galGrid').innerHTML = ALBUM.map((a, i) => `<button data-i="${i}" aria-label="${esc(a[1] || 'Ảnh gia đình')}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" width="520" height="${Math.round(520 / a[2])}" alt=""><small>${esc(a[1] || 'Kỷ niệm gia đình')}</small></button>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('#bmal button'); if (b) openLb(+b.dataset.i, BMAL); });
 $('galGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(+b.dataset.i); });
 function setGal(on, fromHistory) {
   if (on === gal.classList.contains('open')) return;
