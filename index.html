@@ -116,7 +116,7 @@ main{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,4
 .ms{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(34px,6vh,64px) 0}
 .ms.alt .frame{order:2}
 .ms .frame{aspect-ratio:4/3}
-.ms[data-k="m1"] .frame img{object-fit:contain;background:var(--mat)}
+.ms[data-k="m1"] .frame img{object-position:center 35%}
 .year{font-family:var(--serif);font-weight:700;font-size:clamp(56px,8vw,104px);line-height:1;color:var(--acc)}
 .date{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:19px;margin:6px 0 16px;display:flex;align-items:center;gap:10px}
 .date::before{content:"";width:40px;height:1px;background:var(--acc)}
@@ -365,7 +365,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 
 <section class="album" id="album">
   <h2>Album <span class="t-acc">gia đình</span></h2>
-  <div class="sub">191 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
+  <div class="sub">193 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
   <div class="stage" id="stage"></div>
 </section>
 
@@ -393,7 +393,7 @@ const HOLD = {"c1": 3.0, "c2": 3.0, "c3": 3.0, "c4": 3.0, "c5": 3.0}; // số gi
 const CH = [{"id": "c1", "n": "Chương I", "t": "Chung đôi", "y": "1976"}, {"id": "c2", "n": "Chương II", "t": "Các con chào đời", "y": "1979 – 1987"}, {"id": "c3", "n": "Chương III", "t": "Các con trưởng thành", "y": "1997 – 2005", "art": "grad"}, {"id": "c4", "n": "Chương IV", "t": "Thế hệ thứ ba", "y": "2007 – 2016"}, {"id": "c5", "n": "Chương V", "t": "Niềm vui mới", "y": "2025"}];
 // chương, ngày, năm, tiêu đề, nội dung, số thành viên, ảnh, loại nền, dòng phụ (lấy từ Google Sheet)
 const MS = [
- ["c1", "14/12/1976", 1976, "Ngày cưới", "Ngày bố mẹ nên duyên vợ chồng, khởi đầu cho một mái nhà chung của chúng ta.", 2, "photos/c001.jpg", "wed", "Gia đình 2 thành viên"],
+ ["c1", "14/12/1976", 1976, "Ngày cưới", "Ngày bố mẹ nên duyên vợ chồng, khởi đầu cho một mái nhà chung của chúng ta.", 2, "photos/a181.jpg", "wed", "Gia đình 2 thành viên"],
  ["c2", "22/10/1979", 1979, "Con trai cả chào đời", "Bố mẹ đón con trai đầu lòng Đào Ngọc Trung.", 3, "", "born", "Gia đình 3 thành viên"],
  ["c2", "25/06/1982", 1982, "Con gái thứ hai chào đời", "Bố mẹ đón thêm con gái Đào Lê Lan.", 4, "", "born", "Gia đình 4 thành viên"],
  ["c2", "11/03/1987", 1987, "Con trai út chào đời", "Con trai út Đào Tư Duy ra đời, ngôi nhà đủ đầy tiếng cười của ba anh em.", 5, "photos/a179.jpg", "born", "Gia đình 5 thành viên"],
@@ -407,7 +407,7 @@ const MS = [
  ["c5", "01/05/2025", 2025, "Lan lập gia đình", "Đào Lê Lan ❤️ Đoàn Quang Tú, về chung một nhà.", 12, "photos/a116.jpg", "wed", "Gia đình 12 thành viên"],
  ["c5", "29/07/2025", 2025, "Cả nhà chào Linh Đan!", "Bé Đoàn Linh Đan chào đời, cháu ngoại đầu tiên của ông bà.", 13, "photos/a092.jpg", "born", "Gia đình 13 thành viên"]
 ];
-const BMAL = [["a177.jpg", "", 0.752], ["a178.jpg", "", 1.481], ["a125.jpg", "", 1.333], ["a126.jpg", "", 0.75], ["a127.jpg", "", 0.75], ["a129.jpg", "", 1.333], ["a128.jpg", "", 0.75], ["a152.jpg", "", 1.333], ["a157.jpg", "", 0.75], ["a013.jpg", "", 1.333], ["a003.jpg", "", 0.75], ["a073.jpg", "", 0.75], ["a080.jpg", "", 0.75], ["a006.jpg", "", 1.775], ["a055.jpg", "", 1.333], ["a020.jpg", "", 0.562], ["a001.jpg", "", 1.333], ["a002.jpg", "", 1.333], ["a005.jpg", "", 0.75], ["a004.jpg", "", 0.75]];
+const BMAL = [["a181.jpg", "", 1.0], ["a177.jpg", "", 0.752], ["a178.jpg", "", 1.481], ["a125.jpg", "", 1.333], ["a126.jpg", "", 0.75], ["a127.jpg", "", 0.75], ["a129.jpg", "", 1.333], ["a128.jpg", "", 0.75], ["a152.jpg", "", 1.333], ["a157.jpg", "", 0.75], ["a013.jpg", "", 1.333], ["a003.jpg", "", 0.75], ["a073.jpg", "", 0.75], ["a080.jpg", "", 0.75], ["a006.jpg", "", 1.775], ["a055.jpg", "", 1.333], ["a020.jpg", "", 0.562], ["a001.jpg", "", 1.333], ["a002.jpg", "", 1.333], ["a005.jpg", "", 0.75], ["a004.jpg", "", 0.75], ["a182.jpg", "", 1.778]];
 const ALBUM = [
  ["c001.jpg", "Giấy đăng ký kết hôn của bố mẹ, 1976", 0.767],
  ["b001.jpg", "", 0.667],
@@ -598,6 +598,8 @@ const ALBUM = [
  ["a177.jpg", "", 0.752],
  ["a179.jpg", "", 0.752],
  ["a180.jpg", "", 0.75],
+ ["a181.jpg", "Ảnh cưới của bố mẹ", 1.0],
+ ["a182.jpg", "", 1.778],
  ["a176.jpg", "Tháng 12/2016", 0.75],
 ["d001.jpg", "Ảnh cưới Duy và Hương", 1.5]
 ];
