@@ -365,7 +365,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 
 <section class="album" id="album">
   <h2>Album <span class="t-acc">gia đình</span></h2>
-  <div class="sub">262 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
+  <div class="sub">272 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
   <div class="stage" id="stage"></div>
 </section>
 
@@ -407,6 +407,7 @@ const MS = [
  ["c5", "01/05/2025", 2025, "Lan lập gia đình", "Đào Lê Lan ❤️ Đoàn Quang Tú, về chung một nhà.", 12, "photos/a116.jpg", "wed", "Gia đình 12 thành viên"],
  ["c5", "29/07/2025", 2025, "Cả nhà chào Linh Đan!", "Bé Đoàn Linh Đan chào đời, cháu ngoại đầu tiên của ông bà.", 13, "photos/a092.jpg", "born", "Gia đình 13 thành viên"]
 ];
+const TD = /github\.io$/.test(location.hostname) ? 'photos/t/' : 'photos/'; // artifact giới hạn 512 file nên không kèm ảnh nhỏ
 const BMAL = [["a181.jpg", "", 1.0], ["a177.jpg", "", 0.752], ["a178.jpg", "", 1.481], ["a125.jpg", "", 1.333], ["a126.jpg", "", 0.75], ["a127.jpg", "", 0.75], ["a129.jpg", "", 1.333], ["a128.jpg", "", 0.75], ["a152.jpg", "", 1.333], ["a157.jpg", "", 0.75], ["a013.jpg", "", 1.333], ["a003.jpg", "", 0.75], ["a073.jpg", "", 0.75], ["a080.jpg", "", 0.75], ["a006.jpg", "", 1.775], ["a055.jpg", "", 1.333], ["a020.jpg", "", 0.562], ["a001.jpg", "", 1.333], ["a002.jpg", "", 1.333], ["a005.jpg", "", 0.75], ["a004.jpg", "", 0.75], ["a182.jpg", "", 1.778]];
 const ALBUM = [
  ["c001.jpg", "Giấy đăng ký kết hôn của bố mẹ, 1976", 0.767],
@@ -669,6 +670,16 @@ const ALBUM = [
  ["a244.jpg", "", 1.333],
  ["a245.jpg", "", 1.501],
  ["a246.jpg", "", 1.333],
+ ["a247.jpg", "", 0.75],
+ ["a248.jpg", "", 0.75],
+ ["a249.jpg", "", 0.794],
+ ["a250.jpg", "", 1.333],
+ ["a251.jpg", "", 1.333],
+ ["a252.jpg", "", 1.333],
+ ["a253.jpg", "", 0.75],
+ ["a254.jpg", "", 1.333],
+ ["a255.jpg", "", 1.374],
+ ["a256.jpg", "", 1.5],
  ["a176.jpg", "Tháng 12/2016", 0.75],
 ["d001.jpg", "Ảnh cưới Duy và Hương", 1.5]
 ];
@@ -802,7 +813,7 @@ function build() {
     for (const m of MS.filter(m => m[0] === c.id)) {
       const [, d, y, t, p, f, img, kind, chip] = m;
       html += `<article class="ms rv${k % 2 ? ' alt' : ''}${kind ? ' ' + kind : ''}" data-k="m${k + 1}" data-year="${y}" data-fam="${f}">${kind ? ART[kind](k) : ''}<div class="frame"><img loading="lazy" alt="${esc(t)}" src="${img ? esc(img) : ph('Ảnh ' + y, 4 / 3, k)}"></div><div><div class="year">${y}</div><div class="date">${esc(d || 'Năm ' + y)}</div><h3>${nb(t)}</h3><p>${nb(p)}</p>${chip ? `<span class="chip">${esc(chip)}</span>` : ''}</div></article>`;
-      if (k === 0) html += `<section class="bmal rv" id="bmal"><h2>50 năm cùng nhau</h2><div class="sub">${BMAL.length} khoảnh khắc của hai người</div>${[0, 1].map(r => { const half = BMAL.map((a, i) => [a, i]).filter((_, i) => i % 2 === r); const b = half.map(([a, i]) => `<button data-i="${i}" aria-label="Ảnh Bố Mẹ ${i + 1}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" alt="" width="${Math.round(240 * a[2])}" height="240"></button>`).join(''); return `<div class="row${r ? ' r2' : ''}"><div class="trk">${b}${b}</div></div>`; }).join('')}</section>`;
+      if (k === 0) html += `<section class="bmal rv" id="bmal"><h2>50 năm cùng nhau</h2><div class="sub">${BMAL.length} khoảnh khắc của hai người</div>${[0, 1].map(r => { const half = BMAL.map((a, i) => [a, i]).filter((_, i) => i % 2 === r); const b = half.map(([a, i]) => `<button data-i="${i}" aria-label="Ảnh Bố Mẹ ${i + 1}"><img loading="lazy" decoding="async" src="${TD}${a[0]}" alt="" width="${Math.round(240 * a[2])}" height="240"></button>`).join(''); return `<div class="row${r ? ' r2' : ''}"><div class="trk">${b}${b}</div></div>`; }).join('')}</section>`;
       k++;
     }
   }
@@ -830,7 +841,7 @@ function fillSlot(o, idx) {
   o.idx = idx; o.f.dataset.i = idx;
   const w = o.base * (a[2] >= 1.3 ? 1.15 : a[2] <= .8 ? .8 : .95);
   o.w = w; o.h = w / a[2] + 37; o.f.style.width = w + 'px';
-  o.f.innerHTML = `<img alt="${esc(a[1] || 'Ảnh gia đình')}" decoding="async" src="photos/t/${a[0]}"><figcaption>${esc(a[1] || 'Kỷ niệm gia đình')}</figcaption>`;
+  o.f.innerHTML = `<img alt="${esc(a[1] || 'Ảnh gia đình')}" decoding="async" src="${TD}${a[0]}"><figcaption>${esc(a[1] || 'Kỷ niệm gia đình')}</figcaption>`;
 }
 function buildStage() {
   stage.querySelectorAll('figure').forEach(f => f.remove());
@@ -1107,7 +1118,7 @@ setMau((location.hash.match(/^#mau-(\w+)/) || [])[1] || 'son');
 // trang album dạng lưới
 const gal = $('gal'), galBtn = $('galBtn');
 $('galCnt').textContent = ALBUM.length + ' ảnh';
-$('galGrid').innerHTML = ALBUM.map((a, i) => `<button data-i="${i}" aria-label="${esc(a[1] || 'Ảnh gia đình')}"><img loading="lazy" decoding="async" src="photos/t/${a[0]}" width="520" height="${Math.round(520 / a[2])}" alt=""><small>${esc(a[1] || 'Kỷ niệm gia đình')}</small></button>`).join('');
+$('galGrid').innerHTML = ALBUM.map((a, i) => `<button data-i="${i}" aria-label="${esc(a[1] || 'Ảnh gia đình')}"><img loading="lazy" decoding="async" src="${TD}${a[0]}" width="520" height="${Math.round(520 / a[2])}" alt=""><small>${esc(a[1] || 'Kỷ niệm gia đình')}</small></button>`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('#bmal button'); if (b) openLb(+b.dataset.i, BMAL); });
 $('galGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(+b.dataset.i); });
 function setGal(on, fromHistory) {
