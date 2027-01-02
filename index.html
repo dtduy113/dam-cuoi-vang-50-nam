@@ -367,7 +367,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 
 <section class="album" id="album">
   <h2>Album <span class="t-acc">gia đình</span></h2>
-  <div class="sub">281 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
+  <div class="sub">283 khoảnh khắc lần lượt hiện trong khung. Di chuột vào để dừng, bấm vào ảnh để xem lớn</div>
   <div class="stage" id="stage"></div>
 </section>
 
@@ -396,15 +396,15 @@ const CH = [{"id": "c1", "n": "Chương I", "t": "Chung đôi", "y": "1976"}, {"
 // chương, ngày, năm, tiêu đề, nội dung, số thành viên, ảnh, loại nền, dòng phụ (lấy từ Google Sheet)
 const MS = [
  ["c1", "14/12/1976", 1976, "Ngày cưới", "Ngày bố mẹ nên duyên vợ chồng, khởi đầu cho một mái nhà chung của chúng ta.", 2, "photos/a181.jpg", "wed", "Gia đình 2 thành viên"],
- ["c2", "22/10/1979", 1979, "Con trai cả chào đời", "Bố mẹ đón con trai đầu lòng Đào Ngọc Trung.", 3, "", "born", "Gia đình 3 thành viên"],
- ["c2", "25/06/1982", 1982, "Con gái thứ hai chào đời", "Bố mẹ đón thêm con gái Đào Lê Lan.", 4, "", "born", "Gia đình 4 thành viên"],
+ ["c2", "22/10/1979", 1979, "Con trai cả chào đời", "Bố mẹ đón con trai đầu lòng Đào Ngọc Trung.", 3, "photos/i002.jpg", "born", "Gia đình 3 thành viên"],
+ ["c2", "25/06/1982", 1982, "Con gái thứ hai chào đời", "Bố mẹ đón thêm con gái Đào Lê Lan.", 4, "photos/i003.jpg", "born", "Gia đình 4 thành viên"],
  ["c2", "11/03/1987", 1987, "Con trai út chào đời", "Con trai út Đào Tư Duy ra đời, ngôi nhà đủ đầy tiếng cười của ba anh em.", 5, "photos/a179.jpg", "born", "Gia đình 5 thành viên"],
- ["c3", "", 1997, "Anh cả vào đại học", "Người con cả bắt đầu học đại học, đánh dấu chặng đường các con lớn khôn và trưởng thành.", 5, "", "grad", ""],
+ ["c3", "", 1997, "Anh cả vào đại học", "Người con cả bắt đầu học đại học, đánh dấu chặng đường các con lớn khôn và trưởng thành.", 5, "photos/a266.jpg", "grad", ""],
  ["c3", "26/11/2005", 2005, "Con trai cả lập gia đình", "Đào Ngọc Trung ❤️ Hoàng Thu Phương. Gia đình đón thành viên mới đầu tiên.", 6, "photos/a265.jpg", "wed", "Gia đình 6 thành viên"],
- ["c4", "14/10/2007", 2007, "Cháu nội đầu tiên của Ông Bà", "Cháu Đào Ngọc Đức chào đời, mở ra thế hệ thứ ba của gia đình.", 7, "", "born", "Gia đình 7 thành viên"],
+ ["c4", "14/10/2007", 2007, "Cháu nội đầu tiên của Ông Bà", "Cháu Đào Ngọc Đức chào đời, mở ra thế hệ thứ ba của gia đình.", 7, "photos/a267.jpg", "born", "Gia đình 7 thành viên"],
  ["c4", "06/10/2013", 2013, "Con trai út lập gia đình", "Đào Tư Duy ❤️ Trần Thanh Hương.", 8, "photos/d001.jpg", "wed", "Gia đình 8 thành viên"],
  ["c4", "16/10/2014", 2014, "Xin chào Bảo Linh!", "Bác Trung đặt tên cho con là Đào Ngọc Bảo Linh.", 9, "photos/b004.jpg", "born", "Gia đình 9 thành viên"],
- ["c4", "31/01/2016", 2016, "Cả nhà chào Bảo Anh!", "Cháu Đào Ngọc Bảo Anh chào đời.", 10, "", "born", "Gia đình 10 thành viên"],
+ ["c4", "31/01/2016", 2016, "Cả nhà chào Bảo Anh!", "Cháu Đào Ngọc Bảo Anh chào đời.", 10, "photos/i010.jpg", "born", "Gia đình 10 thành viên"],
  ["c4", "19/08/2016", 2016, "Xin chào Tuấn Minh!", "Cháu Đào Tuấn Minh chào đời.", 11, "photos/a118.jpg", "born", "Gia đình 11 thành viên"],
  ["c5", "01/05/2025", 2025, "Lan lập gia đình", "Đào Lê Lan ❤️ Đoàn Quang Tú, về chung một nhà.", 12, "photos/a116.jpg", "wed", "Gia đình 12 thành viên"],
  ["c5", "29/07/2025", 2025, "Cả nhà chào Linh Đan!", "Bé Đoàn Linh Đan chào đời, cháu ngoại đầu tiên của ông bà.", 13, "photos/a264.jpg", "born", "Gia đình 13 thành viên"]
@@ -689,6 +689,8 @@ const ALBUM = [
  ["a261.jpg", "", 0.75],
  ["a262.jpg", "", 0.75],
  ["a263.jpg", "", 0.75],
+ ["a266.jpg", "", 1.531],
+ ["a267.jpg", "", 1.54],
  ["a265.jpg", "", 0.75],
  ["a264.jpg", "", 0.728],
  ["a176.jpg", "Tháng 12/2016", 0.75],
