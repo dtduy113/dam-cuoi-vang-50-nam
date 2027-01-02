@@ -389,7 +389,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 <a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="gal" id="gal" role="dialog" aria-label="Album ảnh gia đình"><div class="gbar"><button id="galClose">← Quay lại</button><b>50 năm của Bố Mẹ</b></div><div class="gh"><h2>Album <span class="t-acc">gia đình</span></h2><span class="cnt" id="galCnt"></span></div><div class="grid" id="galGrid"></div></div>
 <dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPlay">Dừng</button><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
-<audio id="music" src="nhac-cuoi.mp3" loop preload="auto" autoplay></audio>
+<audio id="music" src="river.mp3" loop preload="auto" autoplay></audio>
 
 <script>
 {
@@ -1162,10 +1162,22 @@ const audio = $('music'), play = $('play'), playT = $('playT');
 audio.volume = .7;
 const setUI = on => { play.classList.toggle('playing', on); play.setAttribute('aria-pressed', on); playT.textContent = on ? 'Tạm dừng' : 'Phát nhạc'; };
 audio.addEventListener('play', () => setUI(true)); audio.addEventListener('pause', () => setUI(false));
+// hai bản nhạc: dòng thời gian = river.mp3, album = nhac-cuoi.mp3
+const TRK = {tl: 'river.mp3', al: 'nhac-cuoi.mp3'}, tPos = {tl: 0, al: 0};
+let trk = 'tl';
+const wantTrk = () => (gal.classList.contains('open') || (lb.open && LBL === ALBUM) || deck[cs]?.id === 'album') ? 'al' : 'tl';
+function syncTrk() {
+  const w = wantTrk(); if (w === trk) return;
+  const wasOn = !audio.paused; tPos[trk] = audio.currentTime; trk = w;
+  audio.src = TRK[w];
+  const t = tPos[w]; if (t) audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = t; } catch (e) {} }, {once: true});
+  if (wasOn) audio.play().catch(() => {});
+}
+setInterval(syncTrk, 400);
 async function startMusic() { try { await audio.play(); setUI(true); } catch (e) { setUI(false); } }
 play.onclick = () => audio.paused ? startMusic() : (audio.pause(), setUI(false));
 $('replay').addEventListener('click', e => {
-  e.stopPropagation(); audio.currentTime = 0; userStopped = false; startMusic();
+  e.stopPropagation(); tPos.tl = 0; if (trk === 'tl') audio.currentTime = 0; userStopped = false; startMusic();
   autoOn = true; autoBtn.setAttribute('aria-pressed', true); autoBtn.textContent = 'Tự chạy: Bật';
   clearTimeout(idleT); go(0).then(idle);
 });
