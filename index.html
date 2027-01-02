@@ -387,7 +387,7 @@ body.deck .slide.curling{z-index:4!important;visibility:visible}
 <div class="gate" id="gate" role="button" tabindex="0" aria-label="Mở trang và phát nhạc"><div class="t1">Kỷ niệm 50 năm ngày cưới<br>của Bố&nbsp;Mẹ</div><div class="t3">14 · 12 · 1976 – 14 · 12 · 2026</div><button type="button">♪ Chạm để mở trang</button></div>
 <a href="#hero" class="totop gotop" id="totop" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="gal" id="gal" role="dialog" aria-label="Album ảnh gia đình"><div class="gbar"><button id="galClose">← Quay lại</button><b>50 năm của Bố Mẹ</b></div><div class="gh"><h2>Album <span class="t-acc">gia đình</span></h2><span class="cnt" id="galCnt"></span></div><div class="grid" id="galGrid"></div></div>
-<dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
+<dialog id="lb"><img id="lbImg" alt=""><div class="bar"><div class="cap" id="lbCap"></div><button id="lbPlay">Dừng</button><button id="lbPrev">Trước</button><button id="lbNext">Sau</button><button id="lbClose">Đóng</button></div></dialog>
 <audio id="music" src="canon-in-d.mp3" loop preload="auto" autoplay></audio>
 
 <script>
@@ -917,8 +917,14 @@ stage.addEventListener('keydown', e => { const f = e.target.closest('figure'); i
 $('lbPrev').onclick = () => show(cur - 1);
 $('lbNext').onclick = () => show(cur + 1);
 $('lbClose').onclick = () => lb.close();
+// tự chuyển ảnh mỗi 3 giây khi đang xem ảnh phóng to
+let lbT = 0, lbAuto = true;
+const lbTick = () => { clearInterval(lbT); if (lbAuto && lb.open) lbT = setInterval(() => show(cur + 1), 3000); $('lbPlay').textContent = lbAuto ? 'Dừng' : 'Tự chạy'; };
+$('lbPlay').onclick = () => { lbAuto = !lbAuto; lbTick(); };
+$('lbPrev').addEventListener('click', lbTick); $('lbNext').addEventListener('click', lbTick);
+new MutationObserver(lbTick).observe(lb, {attributes: true, attributeFilter: ['open']});
 lb.addEventListener('close', () => { paused = stage.matches(':hover'); });
-lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { show(cur - 1); lbTick(); } if (e.key === 'ArrowRight') { show(cur + 1); lbTick(); } });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
 // thanh năm + số thành viên
